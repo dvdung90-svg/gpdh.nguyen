@@ -1,5 +1,5 @@
-// ====== CẤU HÌNH: đổi thành tài khoản/repo GitHub của bạn ======
-const GITHUB_REPO = "dvdung90-svg/gia-pha-ho-nguyen"; // ví dụ: "nguyenvana/gia-pha-ho-nguyen"
+﻿// ====== CẤU HÌNH: đổi thành tài khoản/repo GitHub của bạn ======
+const GITHUB_REPO = "dvdung90-svg/gpdh.nguyen"; // ví dụ: "nguyenvana/gia-pha-ho-nguyen"
 // ================================================================
 
 const SO_DOI = ["", "Nhất", "Hai", "Ba", "Tư", "Năm", "Sáu", "Bảy", "Tám", "Chín", "Mười"];
