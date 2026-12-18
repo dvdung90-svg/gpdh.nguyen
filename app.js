@@ -15,14 +15,13 @@ fetch("data/giapha.json?t=" + Date.now())
   .catch((e) => { $("#cay").textContent = "Không tải được dữ liệu gia phả (data/giapha.json): " + e.message; });
 
 function init() {
-  document.title = data.tieuDe || "Gia phả";
-  $("#tieuDe").textContent = data.tieuDe;
+  document.title = "Gia phả dòng họ Nguyễn";
   $("#queQuan").textContent = data.queQuan;
   $("#capNhat").textContent = `${data.thanhVien.length} thành viên · ${Math.max(...data.thanhVien.map((p) => p.doi))} đời · ${data.capNhat || ""}`;
   data.thanhVien.forEach((p) => { byId[p.id] = p; if (p.chaId) (con[p.chaId] ||= []).push(p); });
 
   document.querySelectorAll(".tabs > button").forEach((b) => (b.onclick = () => moTab(b.dataset.tab)));
-  $("#locChi").onchange = () => { veCay(); doiTyLe(tyLe); document.querySelectorAll(".chon-chi button").forEach((b) => b.classList.toggle("on", b.dataset.chi === $("#locChi").value)); };
+  $("#locChi").onchange = () => { const c = $("#locChi").value; $("#tieuDe").textContent = "GIA PHẢ DÒNG HỌ NGUYỄN" + (c ? " " + c.toUpperCase() : ""); vuaChu(); veCay(); veDanhSach(); doiTyLe(tyLe); document.querySelectorAll(".chon-chi button").forEach((b) => b.classList.toggle("on", b.dataset.chi === $("#locChi").value)); };
   document.querySelectorAll(".chon-chi button").forEach((b) => (b.onclick = () => { $("#locChi").value = b.dataset.chi; $("#locChi").onchange(); }));
   $("#phongTo").onclick = () => doiTyLe(tyLe * 1.2);
   $("#thuNho").onclick = () => doiTyLe(tyLe / 1.2);
@@ -32,6 +31,10 @@ function init() {
   document.addEventListener("keydown", (e) => e.key === "Escape" && dongChiTiet());
   ganTimKiem();
   ganKeoTha();
+  document.querySelectorAll(".kieu-xem button").forEach((b) => (b.onclick = () => chonKieuXem(b.dataset.xem)));
+  vuaChu();
+  chonKieuXem(innerWidth < 700 ? "danh-sach" : "so-do");
+  veDanhSach();
   veCay(); $("#tyLe").textContent = Math.round(tyLe * 100) + "%";
   vePhaHe();
   veTuLieu();
@@ -191,6 +194,15 @@ function ganKeoTha() {
 
 function timDen(id) {
   const p = byId[id];
+  if (!$("#danhSach").hidden) {
+    if ($("#locChi").value && p.chi !== $("#locChi").value) { $("#locChi").value = ""; $("#locChi").onchange(); }
+    moTab("pha-do");
+    const r = $("#danhSach").querySelector(`[data-id="${id}"]`);
+    if (r) { for (let x = r.parentElement; x; x = x.parentElement) if (x.tagName === "DETAILS") x.open = true;
+      document.querySelectorAll(".dong-ng.chon").forEach((x) => x.classList.remove("chon")); r.classList.add("chon");
+      r.scrollIntoView({ block: "center", behavior: "smooth" }); }
+    return moChiTiet(id);
+  }
   if ($("#locChi").value && p.chi !== $("#locChi").value) { $("#locChi").value = ""; veCay(); }
   moTab("pha-do");
   const n = $(`.nut[data-id="${id}"]`);
@@ -270,6 +282,63 @@ function vePhaHe() {
     });
     s.appendChild(t);
   }
+}
+
+// thu nhỏ chữ cho vừa cuốn thư
+function vuaChu() {
+  const k = $(".cuon-thu"), t = $("#tieuDe");
+  let f = k.clientWidth * 0.075;
+  t.style.fontSize = f + "px";
+  while (t.scrollWidth > k.clientWidth * 0.9 && f > 6) t.style.fontSize = (f *= 0.95) + "px";
+}
+addEventListener("resize", () => vuaChu());
+
+/* ---------------- DANH SÁCH (cho màn hình nhỏ) ---------------- */
+function chonKieuXem(k) {
+  document.querySelectorAll(".kieu-xem button").forEach((b) => b.classList.toggle("on", b.dataset.xem === k));
+  $("#danhSach").hidden = k !== "danh-sach";
+  $("#khung").hidden = k === "danh-sach";
+  document.querySelector(".zoom").hidden = k === "danh-sach";
+}
+
+function dongNguoi(p) {
+  const d = el("div", "dong-ng " + p.gioiTinh + (p.conSong ? " song" : ""));
+  d.dataset.id = p.id;
+  const ten = el("span", "ten");
+  ten.appendChild(el("b", "", p.ten));
+  if (p.tenHieu && p.doi <= 3 && !p.ten.includes(p.tenHieu.split(" ").pop())) ten.appendChild(el("small", "", " " + p.tenHieu));
+  d.appendChild(ten);
+  dsVoChong(p).forEach((vc) => { const v = el("span", "vc"); const hy = el("img"); hy.src = "assets/hy.png"; hy.alt = "kết hôn"; v.append(hy, vc.ten); d.appendChild(v); });
+  const nam = khoangNam(p); if (nam) d.appendChild(el("small", "nam", nam));
+  d.onclick = (e) => { e.stopPropagation(); moChiTiet(p.id); };
+  return d;
+}
+
+function veNhanh(p, hien) {
+  const ks = (con[p.id] || []).filter(hien);
+  const li = el("li");
+  if (!ks.length) { li.appendChild(dongNguoi(p)); return li; }
+  const det = el("details"); if (p.doi <= 4) det.open = true;
+  const sum = el("summary"); sum.appendChild(dongNguoi(p));
+  const so = el("span", "so-con", ks.length + " con"); sum.appendChild(so);
+  const ul = el("ul"); ks.forEach((k) => ul.appendChild(veNhanh(k, hien)));
+  det.append(sum, ul); li.appendChild(det);
+  return li;
+}
+
+function veDanhSach() {
+  const chi = $("#locChi").value, hien = (p) => !chi || p.chi === chi;
+  const s = $("#danhSach"); s.innerHTML = "";
+  const nhom = (tieu, ds, cls = "") => { const g = el("section", "nhom-doi " + cls); g.appendChild(el("h3", "", tieu)); ds.forEach((x) => g.appendChild(x)); s.appendChild(g); return g; };
+  if (!chi) {
+    // Đời 1–3: chưa rõ quan hệ — giữ nguyên thứ tự trên phả đồ
+    for (const d of [1, 2]) nhom("Đời " + SO_DOI[d], data.thanhVien.filter((p) => p.doi === d).map(dongNguoi), "phang doi" + d);
+    nhom("Đời " + SO_DOI[3], [el("p", "ghi", "Chưa xác định được quan hệ giữa đời 1, 2 và 3 — giữ đúng thứ tự trên phả đồ.")]);
+  }
+  const goc = data.thanhVien.filter((p) => hien(p) && p.doi >= 3 && (!p.chaId || !hien(byId[p.chaId])));
+  const ul = el("ul", "cay-ds");
+  goc.forEach((p) => { const li = veNhanh(p, hien); if (p.chi) li.prepend(el("div", "nhan-chi", p.chi.toUpperCase())); ul.appendChild(li); });
+  (s.lastChild && !chi ? s.lastChild : s).appendChild(ul);
 }
 
 /* ---------------- TƯ LIỆU ---------------- */

@@ -6,11 +6,11 @@
 <title>Gia phả dòng họ Nguyễn</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header class="hero">
-  <h1 class="sr-only" id="tieuDe">Gia phả dòng họ Nguyễn</h1>
+  <h1 class="cuon-thu"><span id="tieuDe">GIA PHẢ DÒNG HỌ NGUYỄN</span></h1>
   <p class="que" id="queQuan"></p>
 </header>
 
@@ -33,8 +33,9 @@
       <button data-chi="Chi III">Chi III</button>
     </div>
     <select id="locChi" hidden><option value=""></option><option>Chi I</option><option>Chi II</option><option>Chi III</option></select>
-    <button id="thuNho">−</button><span id="tyLe">100%</span><button id="phongTo">+</button>
-    <button id="vuaManHinh">Vừa màn hình</button>
+    <div class="kieu-xem"><button data-xem="so-do" class="on">Sơ đồ</button><button data-xem="danh-sach">Danh sách</button></div>
+    <span class="zoom"><button id="thuNho">−</button><span id="tyLe">100%</span><button id="phongTo">+</button>
+    <button id="vuaManHinh">Vừa màn hình</button></span>
     <button id="themMoi" class="vang">+ Đề nghị thêm người</button>
     <span class="chu-giai">
       <i class="cg nam song"></i>Nam
@@ -43,6 +44,7 @@
       <i class="cg dau"></i>Vợ/chồng <img src="assets/hy.png" alt="">Kết hôn
     </span>
   </div>
+  <div id="danhSach" class="danh-sach" hidden></div>
   <div id="khung" class="khung"><div id="cay" class="cay"></div></div>
 </section>
 
@@ -56,6 +58,6 @@
   <p id="capNhat"></p>
   <p>Thấy thông tin sai hoặc thiếu? Bấm vào một người rồi chọn <b>“Gửi yêu cầu cập nhật”</b> — Ban biên soạn sẽ xem xét và sửa.</p>
 </footer>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
