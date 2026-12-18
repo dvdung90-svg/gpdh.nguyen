@@ -1,10 +1,10 @@
 {
  "dongHo": "Họ Nguyễn Văn",
- "tieuDe": "Gia phả dòng họ Nguyễn Chi I",
+ "tieuDe": "Gia phả dòng họ Nguyễn Văn",
  "khauHieu": "Uống nước nhớ nguồn – Tôn vinh tổ tiên",
  "queQuan": "Thôn Thượng – Đại Thịnh – Mê Linh – Hà Nội",
  "ngayGioTo": "15 tháng 5 âm lịch",
- "capNhat": "Theo bản gia phả soạn năm Mậu Tuất (2018), cập nhật 6/6/2025",
+ "capNhat": "Theo phả đồ bản 4.7 và gia phả soạn năm Mậu Tuất (2018)",
  "tuLieu": [
   {
    "id": "loi-noi-dau",
@@ -150,7 +150,7 @@
    "tenHieu": "",
    "gioiTinh": "nam",
    "doi": 2,
-   "chaId": "p1",
+   "chaId": null,
    "ghiChu": "",
    "conSong": false
   },
@@ -160,7 +160,7 @@
    "tenHieu": "",
    "gioiTinh": "nam",
    "doi": 2,
-   "chaId": "p1",
+   "chaId": null,
    "ghiChu": "",
    "conSong": false
   },
@@ -170,7 +170,7 @@
    "tenHieu": "",
    "gioiTinh": "nam",
    "doi": 2,
-   "chaId": "p1",
+   "chaId": null,
    "ghiChu": "",
    "conSong": false
   },
@@ -180,7 +180,7 @@
    "tenHieu": "",
    "gioiTinh": "nam",
    "doi": 2,
-   "chaId": "p1",
+   "chaId": null,
    "ghiChu": "",
    "conSong": false
   },
@@ -190,7 +190,7 @@
    "tenHieu": "",
    "gioiTinh": "nam",
    "doi": 2,
-   "chaId": "p1",
+   "chaId": null,
    "ghiChu": "",
    "conSong": false
   },
@@ -200,7 +200,7 @@
    "tenHieu": "",
    "gioiTinh": "nam",
    "doi": 2,
-   "chaId": "p1",
+   "chaId": null,
    "ghiChu": "",
    "conSong": false
   },
@@ -210,7 +210,7 @@
    "tenHieu": "",
    "gioiTinh": "nam",
    "doi": 2,
-   "chaId": "p1",
+   "chaId": null,
    "ghiChu": "",
    "conSong": false
   },
@@ -220,7 +220,7 @@
    "tenHieu": "",
    "gioiTinh": "nam",
    "doi": 2,
-   "chaId": "p1",
+   "chaId": null,
    "ghiChu": "",
    "conSong": false
   },
@@ -230,7 +230,7 @@
    "tenHieu": "",
    "gioiTinh": "nam",
    "doi": 2,
-   "chaId": "p1",
+   "chaId": null,
    "ghiChu": "",
    "conSong": false
   },
@@ -270,7 +270,7 @@
   {
    "id": "p14",
    "ten": "Nguyễn Văn Đàn",
-   "tenHieu": "tự Phúc Đài. Tên thường gọi: Cụ Quản Lang",
+   "tenHieu": "Tự Phúc Đài",
    "gioiTinh": "nam",
    "doi": 3,
    "chaId": null,
@@ -314,7 +314,7 @@
   },
   {
    "id": "p16",
-   "ten": "Hiệu Mỹ Linh – Bà Tổ cô",
+   "ten": "Hiệu Mỹ Linh",
    "tenHieu": "",
    "gioiTinh": "nu",
    "doi": 3,
@@ -399,7 +399,7 @@
   {
    "id": "p23",
    "ten": "Nguyễn Thị Nhang",
-   "tenHieu": "Hiệu Diệu Phức",
+   "tenHieu": "Hiệu Diệu Phúc",
    "gioiTinh": "nu",
    "doi": 3,
    "chaId": null,
@@ -444,17 +444,6 @@
    "conSong": false
   },
   {
-   "id": "p27",
-   "ten": "Tự Phúc Thực",
-   "tenHieu": "",
-   "gioiTinh": "nam",
-   "doi": 3,
-   "chaId": null,
-   "ghiChu": "",
-   "tieuSu": [],
-   "conSong": false
-  },
-  {
    "id": "p28",
    "ten": "Nguyễn Văn Thiều",
    "tenHieu": "Tự Phúc Đỉnh",
@@ -477,6 +466,17 @@
    ],
    "conSong": false,
    "chi": "Chi III"
+  },
+  {
+   "id": "p27",
+   "ten": "Tự Phúc Thực",
+   "tenHieu": "",
+   "gioiTinh": "nam",
+   "doi": 3,
+   "chaId": null,
+   "ghiChu": "",
+   "tieuSu": [],
+   "conSong": false
   },
   {
    "id": "p29",
@@ -515,7 +515,7 @@
   },
   {
    "id": "p32",
-   "ten": "Cụ Gái",
+   "ten": "Một Bà (không nhớ tên)",
    "gioiTinh": "nu",
    "doi": 4,
    "chaId": "p14",
@@ -530,12 +530,12 @@
     "Ông Tường còn có vợ hai tên là Chè, sinh được 2 người con gái nay vẫn sống ở Minh Tân, Bình Xuyên."
    ],
    "conSong": false,
-   "chi": "Chi I",
-   "me": "Hiệu Từ Tiên (vợ hai)"
+   "me": "Hiệu Từ Tiên (vợ hai)",
+   "chi": "Chi I"
   },
   {
    "id": "p33",
-   "ten": "Cụ Trực Kính",
+   "ten": "Tự Trực Kính",
    "gioiTinh": "nam",
    "doi": 4,
    "chaId": "p14",
@@ -546,8 +546,8 @@
     "Mộ táng tại Khu Niến gần mộ cụ Từ Tiên, đã xây mộ và gắn bia."
    ],
    "conSong": false,
-   "chi": "Chi I",
-   "me": "Hiệu Từ Tiên (vợ hai)"
+   "me": "Hiệu Từ Tiên (vợ hai)",
+   "chi": "Chi I"
   },
   {
    "id": "p34",
@@ -566,8 +566,8 @@
    ],
    "ngayGio": "10 tháng 2 âm lịch",
    "conSong": false,
-   "chi": "Chi I",
-   "me": "Hiệu Từ Tiên (vợ hai)"
+   "me": "Hiệu Từ Tiên (vợ hai)",
+   "chi": "Chi I"
   },
   {
    "id": "p35",
@@ -583,8 +583,8 @@
    "namMat": "1946",
    "ngayGio": "20 tháng 3 âm lịch",
    "conSong": false,
-   "chi": "Chi I",
-   "me": "Nguyễn Thị Trò hiệu Diệu Quy (vợ ba)"
+   "me": "Nguyễn Thị Trò hiệu Diệu Quy (vợ ba)",
+   "chi": "Chi I"
   },
   {
    "id": "p36",
@@ -606,8 +606,8 @@
    "namMat": "1946",
    "ngayGio": "28 tháng 11 âm lịch",
    "conSong": false,
-   "chi": "Chi I",
-   "me": "Nguyễn Thị Trò hiệu Diệu Quy (vợ ba)"
+   "me": "Nguyễn Thị Trò hiệu Diệu Quy (vợ ba)",
+   "chi": "Chi I"
   },
   {
    "id": "p37",
@@ -621,12 +621,12 @@
     "Cụ sinh được 1 người con trai là cụ Phan Văn Chương. Hiện con cháu cụ vẫn sinh sống ở cùng thôn."
    ],
    "conSong": false,
-   "chi": "Chi II",
-   "me": "(vợ không rõ họ tên)"
+   "me": "(vợ không rõ họ tên)",
+   "chi": "Chi II"
   },
   {
    "id": "p38",
-   "ten": "Nguyễn Văn Thăng",
+   "ten": "Tự Trực Thăng",
    "gioiTinh": "nam",
    "doi": 4,
    "chaId": "p21",
@@ -636,8 +636,8 @@
     "Khi cụ đến tuổi trưởng thành vào khoảng những năm 1939 - 1940 cụ đi đâu không rõ và không thấy trở về. Sau này anh em và các cháu lấy ngày cụ đi là ngày 10 Tháng Giêng để cúng giỗ và lập mộ gió cho cụ nhưng nay cũng không còn và đã lâu không ai cúng giỗ nữa."
    ],
    "conSong": false,
-   "chi": "Chi II",
-   "me": "(vợ không rõ họ tên)"
+   "me": "(vợ không rõ họ tên)",
+   "chi": "Chi II"
   },
   {
    "id": "p39",
@@ -655,8 +655,8 @@
    ],
    "ngayGio": "18 tháng 10 âm lịch",
    "conSong": false,
-   "chi": "Chi III",
-   "me": "Hiệu Diệu Liên"
+   "me": "Hiệu Diệu Liên",
+   "chi": "Chi III"
   },
   {
    "id": "p40",
@@ -670,8 +670,8 @@
     "Cụ lấy vợ người thị trấn Hương Canh, Bình Xuyên sinh được 1 người con gái. Sau khi cụ Thứ mất cụ bà trở về quê ngoại, từ đó không rõ ra sao. Đất của cụ hiện nay Cụ Nguyễn Văn Cử ở và cúng giỗ cụ."
    ],
    "conSong": false,
-   "chi": "Chi III",
-   "me": "Hiệu Diệu Liên"
+   "me": "Hiệu Diệu Liên",
+   "chi": "Chi III"
   },
   {
    "id": "p41",
@@ -687,8 +687,8 @@
     "Hai cụ sinh được 8 người con (6 trai, 2 gái) là: Nguyễn Văn Kỷ, Nguyễn Thị Cải, Nguyễn Thị Hoán, Nguyễn Ngọc Thu, Nguyễn Văn Thi, Nguyễn Văn Cử, Nguyễn Văn Chiến, Nguyễn Văn Thắng."
    ],
    "conSong": false,
-   "chi": "Chi III",
-   "me": "Hiệu Diệu Liên"
+   "me": "Hiệu Diệu Liên",
+   "chi": "Chi III"
   },
   {
    "id": "p42",
@@ -703,8 +703,8 @@
     "Hai cụ sinh được 4 người con là: Phan Thị Từ, Phan Văn Tiến, Phan Văn Đại, Phan Văn Đồng. Sau khi cụ Bi mất, Cụ Soạn tái hôn và sinh thêm được 3 người con là: Phan Văn Tâm, Phan Thị Tưởng, Phan Văn Hiệp."
    ],
    "conSong": false,
-   "chi": "Chi III",
-   "me": "Hiệu Diệu Liên"
+   "me": "Hiệu Diệu Liên",
+   "chi": "Chi III"
   },
   {
    "id": "p43",
@@ -722,8 +722,8 @@
    "namMat": "1987",
    "ngayGio": "26 tháng Giêng âm lịch",
    "conSong": false,
-   "chi": "Chi I",
-   "me": "Phan Thị Chung (hiệu Diệu Chinh)"
+   "me": "Phan Thị Chung (hiệu Diệu Chinh)",
+   "chi": "Chi I"
   },
   {
    "id": "p44",
@@ -741,8 +741,8 @@
    "namMat": "1978",
    "ngayGio": "28 tháng 2 âm lịch",
    "conSong": false,
-   "chi": "Chi I",
-   "me": "Phan Thị Chung (hiệu Diệu Chinh)"
+   "me": "Phan Thị Chung (hiệu Diệu Chinh)",
+   "chi": "Chi I"
   },
   {
    "id": "p45",
@@ -765,8 +765,8 @@
    "namMat": "1985",
    "ngayGio": "24 tháng 8 âm lịch",
    "conSong": false,
-   "chi": "Chi I",
-   "me": "Phan Thị Chung (hiệu Diệu Chinh)"
+   "me": "Phan Thị Chung (hiệu Diệu Chinh)",
+   "chi": "Chi I"
   },
   {
    "id": "p46",
@@ -785,8 +785,8 @@
    "namMat": "1998",
    "ngayGio": "14 tháng 9 âm lịch",
    "conSong": false,
-   "chi": "Chi I",
-   "me": "Phan Thị Chung (hiệu Diệu Chinh)"
+   "me": "Phan Thị Chung (hiệu Diệu Chinh)",
+   "chi": "Chi I"
   },
   {
    "id": "p47",
@@ -803,8 +803,8 @@
    "namMat": "1947",
    "ngayGio": "2 tháng 6 âm lịch",
    "conSong": false,
-   "chi": "Chi I",
-   "me": "Nguyễn Thị Mùi (hiệu Diệu Đạo)"
+   "me": "Nguyễn Thị Mùi (hiệu Diệu Đạo)",
+   "chi": "Chi I"
   },
   {
    "id": "p48",
@@ -823,8 +823,8 @@
    ],
    "namSinh": "1928",
    "conSong": false,
-   "chi": "Chi I",
-   "me": "Nguyễn Thị Mùi (hiệu Diệu Đạo)"
+   "me": "Nguyễn Thị Mùi (hiệu Diệu Đạo)",
+   "chi": "Chi I"
   },
   {
    "id": "p49",
@@ -841,8 +841,8 @@
    "namMat": "1942",
    "ngayGio": "21 tháng 3 âm lịch",
    "conSong": false,
-   "chi": "Chi I",
-   "me": "Nguyễn Thị Mùi (hiệu Diệu Đạo)"
+   "me": "Nguyễn Thị Mùi (hiệu Diệu Đạo)",
+   "chi": "Chi I"
   },
   {
    "id": "p50",
@@ -863,8 +863,8 @@
    ],
    "namSinh": "1935",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Nguyễn Thị Mùi (hiệu Diệu Đạo)"
+   "me": "Nguyễn Thị Mùi (hiệu Diệu Đạo)",
+   "chi": "Chi I"
   },
   {
    "id": "p51",
@@ -873,10 +873,10 @@
    "doi": 5,
    "chaId": "p39",
    "ghiChu": "",
-   "voChong": "Nguyễn Quang Nuôi; Đinh Thị Đường; (sau đó ly dị); Phạm Thị Kẹo",
+   "voChong": "Nguyễn Quang Nuôi; Đinh Thị Đường (sau đó ly dị); Phạm Thị Kẹo",
    "conSong": false,
-   "chi": "Chi III",
-   "me": "Phan Thị Thiệp (hiệu Diệu Thiệp)"
+   "me": "Phan Thị Thiệp (hiệu Diệu Thiệp)",
+   "chi": "Chi III"
   },
   {
    "id": "p52",
@@ -887,8 +887,8 @@
    "ghiChu": "",
    "voChong": "Phạm Thị Năm",
    "conSong": false,
-   "chi": "Chi III",
-   "me": "Phan Thị Thiệp (hiệu Diệu Thiệp)"
+   "me": "Phan Thị Thiệp (hiệu Diệu Thiệp)",
+   "chi": "Chi III"
   },
   {
    "id": "p53",
@@ -898,8 +898,8 @@
    "chaId": "p39",
    "ghiChu": "",
    "conSong": false,
-   "chi": "Chi III",
-   "me": "Phan Thị Thiệp (hiệu Diệu Thiệp)"
+   "me": "Phan Thị Thiệp (hiệu Diệu Thiệp)",
+   "chi": "Chi III"
   },
   {
    "id": "p54",
@@ -909,8 +909,8 @@
    "chaId": "p39",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Phan Thị Thiệp (hiệu Diệu Thiệp)"
+   "me": "Phan Thị Thiệp (hiệu Diệu Thiệp)",
+   "chi": "Chi III"
   },
   {
    "id": "p55",
@@ -921,8 +921,8 @@
    "ghiChu": "",
    "voChong": "Phạm Thị Sinh",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Phan Thị Thiệp (hiệu Diệu Thiệp)"
+   "me": "Phan Thị Thiệp (hiệu Diệu Thiệp)",
+   "chi": "Chi III"
   },
   {
    "id": "p56",
@@ -933,8 +933,8 @@
    "ghiChu": "",
    "voChong": "Đỗ Thị Và",
    "conSong": false,
-   "chi": "Chi III",
-   "me": "Nguyễn Thị Thụ"
+   "me": "Nguyễn Thị Thụ",
+   "chi": "Chi III"
   },
   {
    "id": "p57",
@@ -944,8 +944,8 @@
    "chaId": "p41",
    "ghiChu": "",
    "conSong": false,
-   "chi": "Chi III",
-   "me": "Nguyễn Thị Thụ"
+   "me": "Nguyễn Thị Thụ",
+   "chi": "Chi III"
   },
   {
    "id": "p58",
@@ -955,8 +955,8 @@
    "chaId": "p41",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Nguyễn Thị Thụ"
+   "me": "Nguyễn Thị Thụ",
+   "chi": "Chi III"
   },
   {
    "id": "p59",
@@ -967,8 +967,8 @@
    "ghiChu": "",
    "voChong": "Đỗ Thị Luyện",
    "conSong": false,
-   "chi": "Chi III",
-   "me": "Nguyễn Thị Thụ"
+   "me": "Nguyễn Thị Thụ",
+   "chi": "Chi III"
   },
   {
    "id": "p60",
@@ -979,8 +979,8 @@
    "ghiChu": "",
    "voChong": "Nguyễn Thị Gác",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Nguyễn Thị Thụ"
+   "me": "Nguyễn Thị Thụ",
+   "chi": "Chi III"
   },
   {
    "id": "p61",
@@ -991,8 +991,8 @@
    "ghiChu": "",
    "voChong": "Nguyễn Thị Thơm",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Nguyễn Thị Thụ"
+   "me": "Nguyễn Thị Thụ",
+   "chi": "Chi III"
   },
   {
    "id": "p62",
@@ -1003,8 +1003,8 @@
    "ghiChu": "",
    "voChong": "Phan Thị Liên (sau đó ly dị); Bùi Thị Thật",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Nguyễn Thị Thụ"
+   "me": "Nguyễn Thị Thụ",
+   "chi": "Chi III"
   },
   {
    "id": "p63",
@@ -1015,12 +1015,12 @@
    "ghiChu": "",
    "voChong": "Phan Thị Tỵ; Đặng Thị Út (vợ hai)",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Nguyễn Thị Thụ"
+   "me": "Nguyễn Thị Thụ",
+   "chi": "Chi III"
   },
   {
    "id": "p64",
-   "ten": "Bé Đỏ tại gia",
+   "ten": "Bé đỏ tại gia (1950)",
    "gioiTinh": "nam",
    "doi": 6,
    "chaId": "p45",
@@ -1071,8 +1071,8 @@
    ],
    "namSinh": "1955",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Trần Thị Tỉu"
+   "me": "Trần Thị Tỉu",
+   "chi": "Chi I"
   },
   {
    "id": "p68",
@@ -1089,8 +1089,8 @@
    ],
    "namSinh": "1957",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Trần Thị Tỉu"
+   "me": "Trần Thị Tỉu",
+   "chi": "Chi I"
   },
   {
    "id": "p69",
@@ -1107,8 +1107,8 @@
    "namMat": "1989",
    "ngayGio": "20 tháng 2 âm lịch",
    "conSong": false,
-   "chi": "Chi I",
-   "me": "Trần Thị Tỉu"
+   "me": "Trần Thị Tỉu",
+   "chi": "Chi I"
   },
   {
    "id": "p70",
@@ -1126,8 +1126,8 @@
    ],
    "namSinh": "1963",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Trần Thị Tỉu"
+   "me": "Trần Thị Tỉu",
+   "chi": "Chi I"
   },
   {
    "id": "p71",
@@ -1145,8 +1145,8 @@
    ],
    "namSinh": "1969",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Trần Thị Tỉu"
+   "me": "Trần Thị Tỉu",
+   "chi": "Chi I"
   },
   {
    "id": "p72",
@@ -1163,8 +1163,8 @@
    ],
    "namSinh": "1966",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Trần Thị Tỉu"
+   "me": "Trần Thị Tỉu",
+   "chi": "Chi I"
   },
   {
    "id": "p73",
@@ -1181,8 +1181,8 @@
    ],
    "namSinh": "1975",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Trần Thị Tỉu"
+   "me": "Trần Thị Tỉu",
+   "chi": "Chi I"
   },
   {
    "id": "p74",
@@ -1200,8 +1200,8 @@
    ],
    "namSinh": "1958",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Nguyễn Thị Dương"
+   "me": "Nguyễn Thị Dương",
+   "chi": "Chi I"
   },
   {
    "id": "p75",
@@ -1217,8 +1217,8 @@
    ],
    "namSinh": "1961",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Nguyễn Thị Dương"
+   "me": "Nguyễn Thị Dương",
+   "chi": "Chi I"
   },
   {
    "id": "p76",
@@ -1231,8 +1231,8 @@
     "Không nhớ năm sinh, mất lúc 2 tuổi"
    ],
    "conSong": false,
-   "chi": "Chi I",
-   "me": "Nguyễn Thị Dương"
+   "me": "Nguyễn Thị Dương",
+   "chi": "Chi I"
   },
   {
    "id": "p77",
@@ -1249,8 +1249,8 @@
    ],
    "namSinh": "1965",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Nguyễn Thị Dương"
+   "me": "Nguyễn Thị Dương",
+   "chi": "Chi I"
   },
   {
    "id": "p78",
@@ -1268,8 +1268,8 @@
    ],
    "namSinh": "1967",
    "conSong": false,
-   "chi": "Chi I",
-   "me": "Nguyễn Thị Dương"
+   "me": "Nguyễn Thị Dương",
+   "chi": "Chi I"
   },
   {
    "id": "p79",
@@ -1287,8 +1287,8 @@
    ],
    "namSinh": "1970",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Nguyễn Thị Dương"
+   "me": "Nguyễn Thị Dương",
+   "chi": "Chi I"
   },
   {
    "id": "p80",
@@ -1301,8 +1301,8 @@
     "Không nhớ năm sinh, mất lúc 2 tuổi."
    ],
    "conSong": false,
-   "chi": "Chi I",
-   "me": "Nguyễn Thị Dương"
+   "me": "Nguyễn Thị Dương",
+   "chi": "Chi I"
   },
   {
    "id": "p81",
@@ -1318,8 +1318,8 @@
    ],
    "namSinh": "1974",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Nguyễn Thị Dương"
+   "me": "Nguyễn Thị Dương",
+   "chi": "Chi I"
   },
   {
    "id": "p82",
@@ -1337,8 +1337,8 @@
    ],
    "namSinh": "1978",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Nguyễn Thị Dương"
+   "me": "Nguyễn Thị Dương",
+   "chi": "Chi I"
   },
   {
    "id": "p83",
@@ -1348,8 +1348,8 @@
    "chaId": "p51",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Nguyễn Quang Nuôi"
+   "me": "Nguyễn Quang Nuôi",
+   "chi": "Chi III"
   },
   {
    "id": "p84",
@@ -1359,8 +1359,8 @@
    "chaId": "p51",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Nguyễn Quang Nuôi"
+   "me": "Nguyễn Quang Nuôi",
+   "chi": "Chi III"
   },
   {
    "id": "p85",
@@ -1380,8 +1380,8 @@
    "chaId": "p51",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Phạm Thị Kẹo"
+   "me": "Phạm Thị Kẹo",
+   "chi": "Chi III"
   },
   {
    "id": "p87",
@@ -1391,8 +1391,8 @@
    "chaId": "p51",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Phạm Thị Kẹo"
+   "me": "Phạm Thị Kẹo",
+   "chi": "Chi III"
   },
   {
    "id": "p88",
@@ -1402,8 +1402,8 @@
    "chaId": "p51",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Phạm Thị Kẹo"
+   "me": "Phạm Thị Kẹo",
+   "chi": "Chi III"
   },
   {
    "id": "p89",
@@ -1413,8 +1413,8 @@
    "chaId": "p52",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Phạm Thị Năm"
+   "me": "Phạm Thị Năm",
+   "chi": "Chi III"
   },
   {
    "id": "p90",
@@ -1424,8 +1424,8 @@
    "chaId": "p52",
    "ghiChu": "",
    "conSong": false,
-   "chi": "Chi III",
-   "me": "Phạm Thị Năm"
+   "me": "Phạm Thị Năm",
+   "chi": "Chi III"
   },
   {
    "id": "p91",
@@ -1435,8 +1435,8 @@
    "chaId": "p52",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Phạm Thị Năm"
+   "me": "Phạm Thị Năm",
+   "chi": "Chi III"
   },
   {
    "id": "p92",
@@ -1446,8 +1446,8 @@
    "chaId": "p52",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Phạm Thị Năm"
+   "me": "Phạm Thị Năm",
+   "chi": "Chi III"
   },
   {
    "id": "p93",
@@ -1457,8 +1457,8 @@
    "chaId": "p52",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Phạm Thị Năm"
+   "me": "Phạm Thị Năm",
+   "chi": "Chi III"
   },
   {
    "id": "p94",
@@ -1468,8 +1468,8 @@
    "chaId": "p52",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Phạm Thị Năm"
+   "me": "Phạm Thị Năm",
+   "chi": "Chi III"
   },
   {
    "id": "p95",
@@ -1479,8 +1479,8 @@
    "chaId": "p52",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Phạm Thị Năm"
+   "me": "Phạm Thị Năm",
+   "chi": "Chi III"
   },
   {
    "id": "p96",
@@ -1490,19 +1490,19 @@
    "chaId": "p55",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Phạm Thị Sinh"
+   "me": "Phạm Thị Sinh",
+   "chi": "Chi III"
   },
   {
    "id": "p97",
-   "ten": "Nguyễn Thị Duyên",
+   "ten": "Nguyễn Thị Nghĩa (Duyên)",
    "gioiTinh": "nu",
    "doi": 6,
    "chaId": "p55",
    "ghiChu": "sau lấy chồng đổi tên thành Nghĩa",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Phạm Thị Sinh"
+   "me": "Phạm Thị Sinh",
+   "chi": "Chi III"
   },
   {
    "id": "p98",
@@ -1512,8 +1512,8 @@
    "chaId": "p55",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Phạm Thị Sinh"
+   "me": "Phạm Thị Sinh",
+   "chi": "Chi III"
   },
   {
    "id": "p99",
@@ -1523,8 +1523,8 @@
    "chaId": "p55",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Phạm Thị Sinh"
+   "me": "Phạm Thị Sinh",
+   "chi": "Chi III"
   },
   {
    "id": "p100",
@@ -1534,8 +1534,8 @@
    "chaId": "p55",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Phạm Thị Sinh"
+   "me": "Phạm Thị Sinh",
+   "chi": "Chi III"
   },
   {
    "id": "p101",
@@ -1545,8 +1545,8 @@
    "chaId": "p56",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Đỗ Thị Và"
+   "me": "Đỗ Thị Và",
+   "chi": "Chi III"
   },
   {
    "id": "p102",
@@ -1556,8 +1556,8 @@
    "chaId": "p56",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Đỗ Thị Và"
+   "me": "Đỗ Thị Và",
+   "chi": "Chi III"
   },
   {
    "id": "p103",
@@ -1567,8 +1567,8 @@
    "chaId": "p56",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Đỗ Thị Và"
+   "me": "Đỗ Thị Và",
+   "chi": "Chi III"
   },
   {
    "id": "p104",
@@ -1578,8 +1578,8 @@
    "chaId": "p56",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Đỗ Thị Và"
+   "me": "Đỗ Thị Và",
+   "chi": "Chi III"
   },
   {
    "id": "p105",
@@ -1589,8 +1589,8 @@
    "chaId": "p56",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Đỗ Thị Và"
+   "me": "Đỗ Thị Và",
+   "chi": "Chi III"
   },
   {
    "id": "p106",
@@ -1600,8 +1600,8 @@
    "chaId": "p56",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Đỗ Thị Và"
+   "me": "Đỗ Thị Và",
+   "chi": "Chi III"
   },
   {
    "id": "p107",
@@ -1611,8 +1611,8 @@
    "chaId": "p56",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Đỗ Thị Và"
+   "me": "Đỗ Thị Và",
+   "chi": "Chi III"
   },
   {
    "id": "p108",
@@ -1622,8 +1622,8 @@
    "chaId": "p56",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Đỗ Thị Và"
+   "me": "Đỗ Thị Và",
+   "chi": "Chi III"
   },
   {
    "id": "p109",
@@ -1633,19 +1633,19 @@
    "chaId": "p56",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Đỗ Thị Và"
+   "me": "Đỗ Thị Và",
+   "chi": "Chi III"
   },
   {
    "id": "p110",
-   "ten": "Nguyễn Thị Tập",
+   "ten": "Nguyễn Thị Tập (Bé đỏ)",
    "gioiTinh": "nu",
    "doi": 6,
    "chaId": "p59",
    "ghiChu": "mất khi còn nhỏ",
    "conSong": false,
-   "chi": "Chi III",
-   "me": "Đỗ Thị Luyện"
+   "me": "Đỗ Thị Luyện",
+   "chi": "Chi III"
   },
   {
    "id": "p111",
@@ -1655,8 +1655,8 @@
    "chaId": "p59",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Đỗ Thị Luyện"
+   "me": "Đỗ Thị Luyện",
+   "chi": "Chi III"
   },
   {
    "id": "p112",
@@ -1666,8 +1666,8 @@
    "chaId": "p59",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Đỗ Thị Luyện"
+   "me": "Đỗ Thị Luyện",
+   "chi": "Chi III"
   },
   {
    "id": "p113",
@@ -1677,8 +1677,8 @@
    "chaId": "p60",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Nguyễn Thị Gác"
+   "me": "Nguyễn Thị Gác",
+   "chi": "Chi III"
   },
   {
    "id": "p114",
@@ -1688,8 +1688,8 @@
    "chaId": "p60",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Nguyễn Thị Gác"
+   "me": "Nguyễn Thị Gác",
+   "chi": "Chi III"
   },
   {
    "id": "p115",
@@ -1699,8 +1699,8 @@
    "chaId": "p60",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Nguyễn Thị Gác"
+   "me": "Nguyễn Thị Gác",
+   "chi": "Chi III"
   },
   {
    "id": "p116",
@@ -1710,8 +1710,8 @@
    "chaId": "p60",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Nguyễn Thị Gác"
+   "me": "Nguyễn Thị Gác",
+   "chi": "Chi III"
   },
   {
    "id": "p117",
@@ -1721,8 +1721,8 @@
    "chaId": "p61",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Nguyễn Thị Thơm"
+   "me": "Nguyễn Thị Thơm",
+   "chi": "Chi III"
   },
   {
    "id": "p118",
@@ -1732,8 +1732,8 @@
    "chaId": "p61",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Nguyễn Thị Thơm"
+   "me": "Nguyễn Thị Thơm",
+   "chi": "Chi III"
   },
   {
    "id": "p119",
@@ -1743,8 +1743,8 @@
    "chaId": "p61",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Nguyễn Thị Thơm"
+   "me": "Nguyễn Thị Thơm",
+   "chi": "Chi III"
   },
   {
    "id": "p120",
@@ -1754,8 +1754,8 @@
    "chaId": "p61",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Nguyễn Thị Thơm"
+   "me": "Nguyễn Thị Thơm",
+   "chi": "Chi III"
   },
   {
    "id": "p121",
@@ -1765,8 +1765,8 @@
    "chaId": "p61",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Nguyễn Thị Thơm"
+   "me": "Nguyễn Thị Thơm",
+   "chi": "Chi III"
   },
   {
    "id": "p122",
@@ -1776,8 +1776,8 @@
    "chaId": "p62",
    "ghiChu": "",
    "conSong": false,
-   "chi": "Chi III",
-   "me": "Phan Thị Liên (sau đó ly dị)"
+   "me": "Phan Thị Liên (sau đó ly dị)",
+   "chi": "Chi III"
   },
   {
    "id": "p123",
@@ -1787,19 +1787,8 @@
    "chaId": "p62",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Bùi Thị Thật"
-  },
-  {
-   "id": "p124",
-   "ten": "Nguyễn Văn Phương",
-   "gioiTinh": "nam",
-   "doi": 6,
-   "chaId": "p62",
-   "ghiChu": "",
-   "conSong": true,
-   "chi": "Chi III",
-   "me": "Bùi Thị Thật"
+   "me": "Bùi Thị Thật",
+   "chi": "Chi III"
   },
   {
    "id": "p125",
@@ -1809,8 +1798,19 @@
    "chaId": "p62",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Bùi Thị Thật"
+   "me": "Bùi Thị Thật",
+   "chi": "Chi III"
+  },
+  {
+   "id": "p124",
+   "ten": "Nguyễn Văn Phương",
+   "gioiTinh": "nam",
+   "doi": 6,
+   "chaId": "p62",
+   "ghiChu": "",
+   "conSong": true,
+   "me": "Bùi Thị Thật",
+   "chi": "Chi III"
   },
   {
    "id": "p126",
@@ -1820,8 +1820,8 @@
    "chaId": "p62",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Bùi Thị Thật"
+   "me": "Bùi Thị Thật",
+   "chi": "Chi III"
   },
   {
    "id": "p127",
@@ -1831,8 +1831,8 @@
    "chaId": "p63",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Phan Thị Tỵ"
+   "me": "Phan Thị Tỵ",
+   "chi": "Chi III"
   },
   {
    "id": "p128",
@@ -1842,8 +1842,8 @@
    "chaId": "p63",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Phan Thị Tỵ"
+   "me": "Phan Thị Tỵ",
+   "chi": "Chi III"
   },
   {
    "id": "p129",
@@ -1853,8 +1853,8 @@
    "chaId": "p63",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Phan Thị Tỵ"
+   "me": "Phan Thị Tỵ",
+   "chi": "Chi III"
   },
   {
    "id": "p130",
@@ -1864,8 +1864,8 @@
    "chaId": "p63",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Phan Thị Tỵ"
+   "me": "Phan Thị Tỵ",
+   "chi": "Chi III"
   },
   {
    "id": "p131",
@@ -1875,8 +1875,8 @@
    "chaId": "p63",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Phan Thị Tỵ"
+   "me": "Phan Thị Tỵ",
+   "chi": "Chi III"
   },
   {
    "id": "p132",
@@ -1886,8 +1886,8 @@
    "chaId": "p63",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Đặng Thị Út (vợ hai)"
+   "me": "Đặng Thị Út (vợ hai)",
+   "chi": "Chi III"
   },
   {
    "id": "p133",
@@ -1897,8 +1897,8 @@
    "chaId": "p63",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi III",
-   "me": "Đặng Thị Út (vợ hai)"
+   "me": "Đặng Thị Út (vợ hai)",
+   "chi": "Chi III"
   },
   {
    "id": "p134",
@@ -1914,8 +1914,8 @@
    ],
    "namSinh": "1980",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Phan Thị Tuyển"
+   "me": "Phan Thị Tuyển",
+   "chi": "Chi I"
   },
   {
    "id": "p135",
@@ -1933,8 +1933,8 @@
    ],
    "namSinh": "1981",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Phan Thị Tuyển"
+   "me": "Phan Thị Tuyển",
+   "chi": "Chi I"
   },
   {
    "id": "p136",
@@ -1951,8 +1951,8 @@
    ],
    "namSinh": "1983",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Phan Thị Tuyển"
+   "me": "Phan Thị Tuyển",
+   "chi": "Chi I"
   },
   {
    "id": "p137",
@@ -1973,8 +1973,8 @@
    ],
    "namSinh": "1985",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Phan Thị Tuyển"
+   "me": "Phan Thị Tuyển",
+   "chi": "Chi I"
   },
   {
    "id": "p138",
@@ -1984,8 +1984,8 @@
    "chaId": "p70",
    "ghiChu": "",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Phạm Thị Ngoan"
+   "me": "Phạm Thị Ngoan",
+   "chi": "Chi I"
   },
   {
    "id": "p139",
@@ -2002,8 +2002,8 @@
    ],
    "namSinh": "1988",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Phạm Thị Ngoan"
+   "me": "Phạm Thị Ngoan",
+   "chi": "Chi I"
   },
   {
    "id": "p140",
@@ -2020,8 +2020,8 @@
    ],
    "namSinh": "1988",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Phạm Thị Ngoan"
+   "me": "Phạm Thị Ngoan",
+   "chi": "Chi I"
   },
   {
    "id": "p141",
@@ -2037,8 +2037,8 @@
    ],
    "namSinh": "1992",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Lê Thị Vượng"
+   "me": "Lê Thị Vượng",
+   "chi": "Chi I"
   },
   {
    "id": "p142",
@@ -2055,8 +2055,8 @@
    ],
    "namSinh": "1995",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Lê Thị Vượng"
+   "me": "Lê Thị Vượng",
+   "chi": "Chi I"
   },
   {
    "id": "p143",
@@ -2073,8 +2073,8 @@
    ],
    "namSinh": "1987",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Nguyễn Thị Ngân"
+   "me": "Nguyễn Thị Ngân",
+   "chi": "Chi I"
   },
   {
    "id": "p144",
@@ -2089,8 +2089,8 @@
    ],
    "namSinh": "1990",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Nguyễn Thị Ngân"
+   "me": "Nguyễn Thị Ngân",
+   "chi": "Chi I"
   },
   {
    "id": "p145",
@@ -2105,8 +2105,8 @@
    ],
    "namSinh": "1993",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Phạm Thị Oanh"
+   "me": "Phạm Thị Oanh",
+   "chi": "Chi I"
   },
   {
    "id": "p146",
@@ -2120,8 +2120,8 @@
    ],
    "namSinh": "2000",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Phạm Thị Oanh"
+   "me": "Phạm Thị Oanh",
+   "chi": "Chi I"
   },
   {
    "id": "p147",
@@ -2135,8 +2135,8 @@
    ],
    "namSinh": "2009",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Phạm Thị Oanh"
+   "me": "Phạm Thị Oanh",
+   "chi": "Chi I"
   },
   {
    "id": "p148",
@@ -2150,8 +2150,8 @@
    ],
    "namSinh": "1990",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Phan Thị Lượn"
+   "me": "Phan Thị Lượn",
+   "chi": "Chi I"
   },
   {
    "id": "p149",
@@ -2165,8 +2165,8 @@
    ],
    "namSinh": "1991",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Phan Thị Lượn"
+   "me": "Phan Thị Lượn",
+   "chi": "Chi I"
   },
   {
    "id": "p150",
@@ -2180,8 +2180,8 @@
    ],
    "namSinh": "2008",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Tạ Thị Son"
+   "me": "Tạ Thị Son",
+   "chi": "Chi I"
   },
   {
    "id": "p151",
@@ -2195,8 +2195,8 @@
    ],
    "namSinh": "2011",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Tạ Thị Son"
+   "me": "Tạ Thị Son",
+   "chi": "Chi I"
   },
   {
    "id": "p152",
@@ -2210,8 +2210,8 @@
    ],
    "namSinh": "2005",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Phạm Thị Yến"
+   "me": "Phạm Thị Yến",
+   "chi": "Chi I"
   },
   {
    "id": "p153",
@@ -2225,8 +2225,8 @@
    ],
    "namSinh": "2009",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Phạm Thị Yến"
+   "me": "Phạm Thị Yến",
+   "chi": "Chi I"
   },
   {
    "id": "p154",
@@ -2240,8 +2240,8 @@
    ],
    "namSinh": "2016",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Phạm Thị Yến"
+   "me": "Phạm Thị Yến",
+   "chi": "Chi I"
   },
   {
    "id": "p155",
@@ -2255,8 +2255,8 @@
    ],
    "namSinh": "2009",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Nguyễn Thị Thùy"
+   "me": "Nguyễn Thị Thùy",
+   "chi": "Chi I"
   },
   {
    "id": "p156",
@@ -2270,8 +2270,8 @@
    ],
    "namSinh": "2015",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Nguyễn Thị Thùy"
+   "me": "Nguyễn Thị Thùy",
+   "chi": "Chi I"
   },
   {
    "id": "p157",
@@ -2285,8 +2285,8 @@
    ],
    "namSinh": "2011",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Nguyễn Anh Nguyên"
+   "me": "Nguyễn Anh Nguyên",
+   "chi": "Chi I"
   },
   {
    "id": "p158",
@@ -2300,8 +2300,8 @@
    ],
    "namSinh": "2016",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Nguyễn Anh Nguyên"
+   "me": "Nguyễn Anh Nguyên",
+   "chi": "Chi I"
   },
   {
    "id": "p159",
@@ -2315,12 +2315,12 @@
    ],
    "namSinh": "2012",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Đỗ Thị Hà"
+   "me": "Đỗ Thị Hà",
+   "chi": "Chi I"
   },
   {
    "id": "p160",
-   "ten": "Nguyễn Hà My",
+   "ten": "Nguyễn Thị Hà My",
    "gioiTinh": "nam",
    "doi": 8,
    "chaId": "p137",
@@ -2330,8 +2330,8 @@
    ],
    "namSinh": "2018",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Đỗ Thị Hà"
+   "me": "Đỗ Thị Hà",
+   "chi": "Chi I"
   },
   {
    "id": "p161",
@@ -2339,14 +2339,14 @@
    "gioiTinh": "nam",
    "doi": 8,
    "chaId": "p137",
-   "ghiChu": "",
+   "ghiChu": "Có trong gia phả (Word) nhưng chưa có trên phả đồ bản 4.7",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Đỗ Thị Hà"
+   "me": "Đỗ Thị Hà",
+   "chi": "Chi I"
   },
   {
    "id": "p162",
-   "ten": "Nguyễn Thị Thùy Trang",
+   "ten": "Nguyễn Thùy Trang",
    "gioiTinh": "nu",
    "doi": 8,
    "chaId": "p139",
@@ -2356,8 +2356,8 @@
    ],
    "namSinh": "2014",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Nguyễn Thị Quế"
+   "me": "Nguyễn Thị Quế",
+   "chi": "Chi I"
   },
   {
    "id": "p163",
@@ -2371,8 +2371,8 @@
    ],
    "namSinh": "2016",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Nguyễn Thị Quế"
+   "me": "Nguyễn Thị Quế",
+   "chi": "Chi I"
   },
   {
    "id": "p164",
@@ -2386,8 +2386,8 @@
    ],
    "namSinh": "2010",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Trương Thị Hương"
+   "me": "Trương Thị Hương",
+   "chi": "Chi I"
   },
   {
    "id": "p165",
@@ -2401,8 +2401,8 @@
    ],
    "namSinh": "2014",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Trương Thị Hương"
+   "me": "Trương Thị Hương",
+   "chi": "Chi I"
   },
   {
    "id": "p166",
@@ -2416,8 +2416,18 @@
    ],
    "namSinh": "2017",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Nguyễn Thị Tú Anh"
+   "me": "Nguyễn Thị Tú Anh",
+   "chi": "Chi I"
+  },
+  {
+   "id": "p168",
+   "ten": "Nguyễn Thị.......",
+   "gioiTinh": "nu",
+   "doi": 8,
+   "chaId": "p142",
+   "conSong": true,
+   "ghiChu": "Bổ sung theo phả đồ bản 4.7 — chưa rõ tên",
+   "chi": "Chi I"
   },
   {
    "id": "p167",
@@ -2431,8 +2441,8 @@
    ],
    "namSinh": "2018",
    "conSong": true,
-   "chi": "Chi I",
-   "me": "Trần Ngọc Mai"
+   "me": "Trần Ngọc Mai",
+   "chi": "Chi I"
   }
  ]
 }

@@ -66,6 +66,16 @@ body { margin: 0; font-family: "Noto Serif", Georgia, serif; color: var(--chu);
 .hop-chi { position: absolute; border: 2px solid var(--kim-nhat); border-radius: 10px; background: #ffffff0d; pointer-events: none; }
 .hop-chi span { position: absolute; top: -20px; left: 6px; color: var(--vang); font-weight: 700; font-size: 13px; }
 
+.chon-chi { display: flex; border: 1px solid var(--kim); border-radius: 8px; overflow: hidden; }
+.toolbar .chon-chi button { border: 0; border-radius: 0; background: transparent; color: var(--kim-nhat); padding: 6px 14px; }
+.toolbar .chon-chi button.on { background: var(--vang); color: var(--do-dam); font-weight: 700; }
+.nut.doi2 { background: #dae8fc; border-color: #6c8ebf; }
+.nut.doi3 { background: #d5e8d4; border-color: #82b366; }
+.nut.dau { background: #fff7ea; border: 1px dashed #b08a4a; color: #5b4a2a; width: 86px; min-height: 44px; font-size: 10.5px; }
+.nut.dau.song { background: #fffbe0; }
+.cg.dau { background: #fff7ea; border-style: dashed; }
+.hy-noi { position: absolute; width: 22px; z-index: 2; filter: drop-shadow(0 0 2px #fff); }
+
 /* Trang giấy: phả hệ, tư liệu */
 .giay { max-width: 960px; margin: 24px auto; background: var(--giay); padding: 28px 36px; border-radius: 6px;
   border: 3px double var(--kim); box-shadow: 0 10px 40px #0008; line-height: 1.65; }

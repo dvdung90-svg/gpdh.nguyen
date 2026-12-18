@@ -22,7 +22,8 @@ function init() {
   data.thanhVien.forEach((p) => { byId[p.id] = p; if (p.chaId) (con[p.chaId] ||= []).push(p); });
 
   document.querySelectorAll(".tabs > button").forEach((b) => (b.onclick = () => moTab(b.dataset.tab)));
-  $("#locChi").onchange = veCay;
+  $("#locChi").onchange = () => { veCay(); doiTyLe(tyLe); document.querySelectorAll(".chon-chi button").forEach((b) => b.classList.toggle("on", b.dataset.chi === $("#locChi").value)); };
+  document.querySelectorAll(".chon-chi button").forEach((b) => (b.onclick = () => { $("#locChi").value = b.dataset.chi; $("#locChi").onchange(); }));
   $("#phongTo").onclick = () => doiTyLe(tyLe * 1.2);
   $("#thuNho").onclick = () => doiTyLe(tyLe / 1.2);
   $("#vuaManHinh").onclick = () => doiTyLe($("#khung").clientWidth / ($("#cay").offsetWidth || 1));
@@ -45,90 +46,123 @@ function moTab(id) {
 }
 
 /* ---------------- PHẢ ĐỒ ---------------- */
+// Danh sách vợ/chồng của một người (tách từ trường voChong)
+function dsVoChong(p) {
+  if (!p.voChong) return [];
+  return p.voChong.split(/;\s*/).filter(Boolean).map((t) => {
+    const m = t.match(/^(.*?)\s*(\((.*)\))?\s*(-\s*(.*))?$/);
+    return { ten: (m[1] || t).trim(), ghi: [m[3], m[5]].filter(Boolean).join(", ") };
+  });
+}
+
 function veCay() {
   const chi = $("#locChi").value;
-  const hien = (p) => !chi || p.doi === 1 || p.chi === chi;
+  const hien = (p) => (chi ? p.chi === chi : true);
   const kids = (p) => (con[p.id] || []).filter(hien);
+  const rongDV = (p) => 1 + dsVoChong(p).length * 0.85; // ô người + các ô vợ/chồng (đơn vị cột)
   const viTri = {}, next = {};
-  const datCot = (p, x) => { viTri[p.id] = x; next[p.doi] = Math.max(next[p.doi] ?? 0, x + 1); };
-  const dich = (p, d) => { viTri[p.id] += d; next[p.doi] = Math.max(next[p.doi] ?? 0, viTri[p.id] + 1); kids(p).forEach((k) => dich(k, d)); };
+  const giuCho = (p) => { next[p.doi] = Math.max(next[p.doi] ?? 0, viTri[p.id] + rongDV(p)); };
+  const dich = (p, d) => { viTri[p.id] += d; giuCho(p); kids(p).forEach((k) => dich(k, d)); };
 
   function dat(p) {
     const ks = kids(p);
-    if (!ks.length) return datCot(p, next[p.doi] ?? 0);
-    if (next[p.doi + 1]) next[p.doi + 1] += 0.35; // khoảng cách giữa các gia đình
+    const tamVC = dsVoChong(p).length ? 0.5 : 0; // con nối từ giữa hai vợ chồng
+    if (!ks.length) { viTri[p.id] = next[p.doi] ?? 0; return giuCho(p); }
+    if (next[p.doi + 1]) next[p.doi + 1] += 0.3; // khoảng cách giữa các gia đình
     ks.forEach(dat);
-    let x = (viTri[ks[0].id] + viTri[ks.at(-1).id]) / 2;
+    let x = (viTri[ks[0].id] + viTri[ks.at(-1).id]) / 2 - tamVC;
     const toiThieu = next[p.doi] ?? 0;
     if (x < toiThieu) { ks.forEach((k) => dich(k, toiThieu - x)); x = toiThieu; }
-    datCot(p, x);
+    viTri[p.id] = x;
+    giuCho(p);
   }
-  const goc = data.thanhVien.filter((p) => hien(p) && (!p.chaId || !byId[p.chaId] || !hien(byId[p.chaId])) && p.doi > 1);
+
   const to = data.thanhVien.find((p) => p.doi === 1);
-  goc.forEach(dat);
-  // Đời 1–2: căn giữa phía trên
-  const rong = Math.max(...Object.values(next));
-  const doi2 = kids(to);
-  doi2.forEach((k, i) => (viTri[k.id] = rong / 2 - doi2.length / 2 + i * 1.15));
-  viTri[to.id] = rong / 2 - 0.9;
+  const doi2 = data.thanhVien.filter((p) => p.doi === 2);
+  // Đời 3 (toàn họ) hoặc cụ đứng đầu chi: giữ đúng thứ tự trên phả đồ
+  const goc = data.thanhVien.filter((p) => hien(p) && p.doi >= 3 && (!p.chaId || !hien(byId[p.chaId])));
+  goc.forEach((p) => { if (next[p.doi]) next[p.doi] += 0.15; dat(p); });
+  const rong = Math.max(1, ...Object.values(next));
+  if (!chi) {
+    // Đời 1–2 không rõ quan hệ: rải đều theo đúng thứ tự trên phả đồ, không vẽ đường nối
+    const buoc = rong / doi2.length;
+    doi2.forEach((k, i) => (viTri[k.id] = buoc * i + buoc / 2 - 0.5));
+    viTri[to.id] = rong / 2 - 1;
+  }
+  const doiDau = chi ? Math.min(...goc.map((p) => p.doi)) : 1;
 
   const cay = $("#cay");
   cay.innerHTML = "";
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   cay.appendChild(svg);
-  const xy = (p) => ({ x: LE_TRAI + viTri[p.id] * COT, y: LE_TREN + (p.doi - 1) * HANG });
-  const soDoi = Math.max(...data.thanhVien.filter(hien).map((p) => p.doi));
-  for (let d = 1; d <= soDoi; d++) {
+  const xy = (p) => ({ x: LE_TRAI + viTri[p.id] * COT, y: LE_TREN + (p.doi - doiDau) * HANG });
+  const soDoi = Math.max(...data.thanhVien.filter((p) => viTri[p.id] != null).map((p) => p.doi));
+  for (let d = doiDau; d <= soDoi; d++) {
     const m = el("div", "doi-moc", d);
     m.dataset.ten = "Đời " + SO_DOI[d];
-    m.style.top = LE_TREN + (d - 1) * HANG + H / 2 - 17 + "px";
+    m.style.top = LE_TREN + (d - doiDau) * HANG + H / 2 - 17 + "px";
     cay.appendChild(m);
   }
-  // khung các chi
+  // khung các chi (chỉ ở chế độ toàn họ)
   if (!chi) ["Chi I", "Chi II", "Chi III"].forEach((c) => {
-    const ds = data.thanhVien.filter((p) => p.chi === c && viTri[p.id] != null).map(xy);
+    const ds = data.thanhVien.filter((p) => p.chi === c && viTri[p.id] != null);
     if (!ds.length) return;
-    const x0 = Math.min(...ds.map((a) => a.x)) - 10, x1 = Math.max(...ds.map((a) => a.x)) + W + 10;
-    const y0 = Math.min(...ds.map((a) => a.y)) - 12, y1 = Math.max(...ds.map((a) => a.y)) + H + 14;
+    const x0 = Math.min(...ds.map((p) => xy(p).x)) - 10, x1 = Math.max(...ds.map((p) => xy(p).x + rongDV(p) * COT - (COT - W))) + 10;
+    const y0 = Math.min(...ds.map((p) => xy(p).y)) - 12, y1 = Math.max(...ds.map((p) => xy(p).y)) + H + 14;
     const b = el("div", "hop-chi");
     Object.assign(b.style, { left: x0 + "px", top: y0 + "px", width: x1 - x0 + "px", height: y1 - y0 + "px" });
     b.appendChild(el("span", "", c.toUpperCase()));
     cay.appendChild(b);
   });
-  // đường nối
-  let d = "", dDam = "";
+  // đường nối cha mẹ → con (không vẽ cho đời 1–2)
+  let d = "";
   data.thanhVien.forEach((p) => {
     const ks = kids(p).filter((k) => viTri[k.id] != null);
-    if (!ks.length || viTri[p.id] == null) return;
-    const a = xy(p), cx = a.x + (p.doi === 1 ? 95 : W / 2), y = a.y + (p.doi === 1 ? 62 : H), mid = y + (HANG - H) / 2 - 4;
+    if (!ks.length || viTri[p.id] == null || p.doi < 3) return;
+    const a = xy(p), coVC = dsVoChong(p).length > 0;
+    const cx = a.x + W / 2 + (coVC ? COT * 0.42 : 0), y = a.y + (coVC ? H / 2 + 10 : H), mid = a.y + H + (HANG - H) / 2 - 4;
     const xs = ks.map((k) => xy(k).x + W / 2);
     let s = `M${cx},${y}V${mid}M${Math.min(cx, ...xs)},${mid}H${Math.max(cx, ...xs)}`;
     ks.forEach((k, i) => (s += `M${xs[i]},${mid}V${xy(k).y}`));
-    if (p.doi <= 1) dDam += s; else d += s;
+    d += s;
   });
-  svg.innerHTML = `<path d="${d}"/><path class="dam" d="${dDam}"/>`;
+  svg.innerHTML = `<path d="${d}"/>`;
   // các nút
   data.thanhVien.forEach((p) => {
     if (viTri[p.id] == null) return;
-    const n = el("div", `nut ${p.gioiTinh} ${p.conSong ? "song" : ""} ${p.doi === 1 ? "to" : ""}`);
+    const n = el("div", `nut ${p.gioiTinh} ${p.conSong ? "song" : ""} ${p.doi === 1 ? "to" : ""} ${p.doi <= 3 ? "doi" + p.doi : ""}`);
     n.dataset.id = p.id;
     const { x, y } = xy(p);
     n.style.left = x + "px"; n.style.top = y + "px";
-    if (p.doi === 1) n.append(el("small", "", "Cụ tổ"), el("b", "", p.ten.toUpperCase()), el("small", "", p.tenHieu || ""));
+    if (p.doi === 1) n.append(el("b", "", p.ten.toUpperCase()), el("small", "", p.tenHieu || ""));
     else {
       n.appendChild(el("b", "", p.ten));
+      if (p.tenHieu && p.doi <= 3) n.appendChild(el("small", "", p.tenHieu));
       const nam = khoangNam(p);
       if (nam) n.appendChild(el("small", "", nam));
     }
-    if (p.voChong) { const hy = el("img", "hy"); hy.src = "assets/hy.png"; hy.alt = "Đã lập gia đình"; n.appendChild(hy); }
-    n.title = p.ten + (p.voChong ? "\nVợ/chồng: " + p.voChong : "");
     n.onclick = () => moChiTiet(p.id);
     cay.appendChild(n);
+    // vợ/chồng đứng cạnh, nối bằng chữ Hỷ
+    dsVoChong(p).forEach((vc, i) => {
+      const vx = x + COT * (1 + i * 0.85) - (COT - W) + 4;
+      const hy = el("img", "hy-noi");
+      hy.src = "assets/hy.png"; hy.alt = "Kết hôn"; hy.title = `${p.ten} kết hôn với ${vc.ten}`;
+      hy.style.left = vx - 16 + "px"; hy.style.top = y + H / 2 - 11 + "px";
+      const v = el("div", `nut dau ${p.gioiTinh === "nu" ? "nam" : "nu"} ${p.conSong ? "song" : ""}`);
+      v.style.left = vx + 6 + "px"; v.style.top = y + 6 + "px";
+      v.appendChild(el("b", "", vc.ten));
+      if (vc.ghi) v.appendChild(el("small", "", vc.ghi));
+      v.title = vc.ten + (vc.ghi ? " (" + vc.ghi + ")" : "");
+      v.onclick = () => moChiTiet(p.id);
+      cay.append(v, hy);
+    });
   });
   cay.style.width = LE_TRAI + (rong + 1) * COT + "px";
-  cay.style.height = LE_TREN + soDoi * HANG + "px";
+  cay.style.height = LE_TREN + (soDoi - doiDau + 1) * HANG + "px";
   cay.style.zoom = tyLe;
 }
+
 
 function doiTyLe(t) {
   const k = $("#khung");
