@@ -5,7 +5,7 @@ const GITHUB_REPO = "dvdung90-svg/gia-pha-ho-nguyen"; // ví dụ: "nguyenvana/g
 const SO_DOI = ["", "Nhất", "Hai", "Ba", "Tư", "Năm", "Sáu", "Bảy", "Tám", "Chín", "Mười"];
 const W = 96, H = 56, COT = 106, HANG = 130, LE_TRAI = 130, LE_TREN = 30;
 
-let data, byId = {}, con = {}, tyLe = 1;
+let data, byId = {}, con = {}, tyLe = innerWidth < 700 ? 0.6 : innerWidth < 1100 ? 0.8 : 1;
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
@@ -32,7 +32,7 @@ function init() {
   document.addEventListener("keydown", (e) => e.key === "Escape" && dongChiTiet());
   ganTimKiem();
   ganKeoTha();
-  veCay();
+  veCay(); $("#tyLe").textContent = Math.round(tyLe * 100) + "%";
   vePhaHe();
   veTuLieu();
   const h = location.hash.slice(1);
@@ -180,6 +180,12 @@ function ganKeoTha() {
   k.addEventListener("mousedown", (e) => { if (e.target.closest(".nut")) return; bd = { x: e.clientX, y: e.clientY, l: k.scrollLeft, t: k.scrollTop }; k.classList.add("keo"); });
   addEventListener("mousemove", (e) => { if (bd) { k.scrollLeft = bd.l - (e.clientX - bd.x); k.scrollTop = bd.t - (e.clientY - bd.y); } });
   addEventListener("mouseup", () => { bd = null; k.classList.remove("keo"); });
+  // chụm 2 ngón để phóng to/thu nhỏ trên điện thoại, máy tính bảng
+  let chum = null;
+  const kc = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  k.addEventListener("touchstart", (e) => { if (e.touches.length === 2) chum = { d: kc(e.touches), t: tyLe }; }, { passive: true });
+  k.addEventListener("touchmove", (e) => { if (chum && e.touches.length === 2) { e.preventDefault(); doiTyLe(chum.t * kc(e.touches) / chum.d); } }, { passive: false });
+  k.addEventListener("touchend", (e) => { if (e.touches.length < 2) chum = null; });
   k.addEventListener("wheel", (e) => { if (e.ctrlKey) { e.preventDefault(); doiTyLe(tyLe * (e.deltaY < 0 ? 1.1 : 0.9)); } }, { passive: false });
 }
 
