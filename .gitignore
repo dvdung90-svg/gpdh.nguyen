@@ -1,3 +1,4 @@
 _ref/
 *.log
 publish.ps1
+rename.ps1
