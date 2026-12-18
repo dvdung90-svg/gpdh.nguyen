@@ -4,7 +4,9 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: "Noto Serif", Georgia, serif; color: var(--chu);
-  background: var(--do-dam) url(assets/nen-rong.jpg) center / cover fixed; }
+  background: var(--do-dam); }
+body::before { content: ""; position: fixed; left: 0; right: 0; top: -34vh; bottom: 0; z-index: -1;
+  background: url(assets/nen-rong.jpg) center bottom / cover; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* Đầu trang: cuộn thư + rồng lấy từ phả đồ */
@@ -220,3 +222,12 @@ footer p { margin: 4px; }
 .duong-dan button { font: inherit; background: var(--giay); border: 1px solid var(--kim); border-radius: 14px; padding: 3px 10px; cursor: pointer; color: var(--do-dam); }
 .duong-dan .chi-tiet-nut { margin-left: auto; background: var(--vang); font-weight: 700; }
 .goi-y { text-align: center; color: var(--kim-nhat); font-size: 12.5px; margin: 8px 0 0; }
+
+/* Ô đều kích thước, chữ thanh */
+.nut { height: 56px; min-height: 0; overflow: hidden; font-size: 11.5px; line-height: 1.22; }
+.nut b, .nut.dau b { font-weight: 400; }
+.nut.to { height: 62px; }
+.nut.to b { font-weight: 700; }
+.nut.dau { width: 96px; height: 56px; min-height: 0; font-size: 11.5px; }
+.nut small { font-size: 9.5px; }
+.cay path.vc3 { stroke: #f5d33a; stroke-width: 2; stroke-dasharray: 4 3; }

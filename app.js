@@ -62,18 +62,22 @@ function veCay() {
   const chi = $("#locChi").value;
   const hien = (p) => (chi ? p.chi === chi : true);
   const kids = (p) => (con[p.id] || []).filter(hien);
-  const rongDV = (p) => 1 + dsVoChong(p).length * 0.85; // ô người + các ô vợ/chồng (đơn vị cột)
+  // Vợ chồng: [vợ cả] 囍 [chồng] 囍 [vợ hai] (囍 [vợ ba] nối vòng phía trên)
+  const B = 1.12; // bước giữa hai ô vợ chồng (đơn vị cột)
+  const soVC = (p) => dsVoChong(p).length;
+  const lech = (p) => (soVC(p) >= 2 ? B : 0); // ô người trong họ lùi sang phải khi có vợ cả đứng bên trái
+  const neo = (p) => lech(p) + (soVC(p) === 1 ? B / 2 : 0); // điểm thả đường xuống các con
+  const rongDV = (p) => 1 + soVC(p) * B;
   const viTri = {}, next = {};
   const giuCho = (p) => { next[p.doi] = Math.max(next[p.doi] ?? 0, viTri[p.id] + rongDV(p)); };
   const dich = (p, d) => { viTri[p.id] += d; giuCho(p); kids(p).forEach((k) => dich(k, d)); };
 
   function dat(p) {
     const ks = kids(p);
-    const tamVC = dsVoChong(p).length ? 0.5 : 0; // con nối từ giữa hai vợ chồng
     if (!ks.length) { viTri[p.id] = next[p.doi] ?? 0; return giuCho(p); }
     if (next[p.doi + 1]) next[p.doi + 1] += 0.3; // khoảng cách giữa các gia đình
     ks.forEach(dat);
-    let x = (viTri[ks[0].id] + viTri[ks.at(-1).id]) / 2 - tamVC;
+    let x = (viTri[ks[0].id] + lech(ks[0]) + viTri[ks.at(-1).id] + lech(ks.at(-1))) / 2 - neo(p);
     const toiThieu = next[p.doi] ?? 0;
     if (x < toiThieu) { ks.forEach((k) => dich(k, toiThieu - x)); x = toiThieu; }
     viTri[p.id] = x;
@@ -98,7 +102,7 @@ function veCay() {
   cay.innerHTML = "";
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   cay.appendChild(svg);
-  const xy = (p) => ({ x: LE_TRAI + viTri[p.id] * COT, y: LE_TREN + (p.doi - doiDau) * HANG });
+  const xy = (p) => ({ x: LE_TRAI + (viTri[p.id] + lech(p)) * COT, y: LE_TREN + (p.doi - doiDau) * HANG });
   const soDoi = Math.max(...data.thanhVien.filter((p) => viTri[p.id] != null).map((p) => p.doi));
   for (let d = doiDau; d <= soDoi; d++) {
     const m = el("div", "doi-moc", d);
@@ -110,7 +114,8 @@ function veCay() {
   if (!chi) ["Chi I", "Chi II", "Chi III"].forEach((c) => {
     const ds = data.thanhVien.filter((p) => p.chi === c && viTri[p.id] != null);
     if (!ds.length) return;
-    const x0 = Math.min(...ds.map((p) => xy(p).x)) - 10, x1 = Math.max(...ds.map((p) => xy(p).x + rongDV(p) * COT - (COT - W))) + 10;
+    const trai = (p) => xy(p).x - lech(p) * COT;
+    const x0 = Math.min(...ds.map(trai)) - 10, x1 = Math.max(...ds.map((p) => trai(p) + (rongDV(p) - 1) * COT + W)) + 10;
     const y0 = Math.min(...ds.map((p) => xy(p).y)) - 12, y1 = Math.max(...ds.map((p) => xy(p).y)) + H + 14;
     const b = el("div", "hop-chi");
     Object.assign(b.style, { left: x0 + "px", top: y0 + "px", width: x1 - x0 + "px", height: y1 - y0 + "px" });
@@ -122,14 +127,14 @@ function veCay() {
   data.thanhVien.forEach((p) => {
     const ks = kids(p).filter((k) => viTri[k.id] != null);
     if (!ks.length || viTri[p.id] == null || p.doi < 3) return;
-    const a = xy(p), coVC = dsVoChong(p).length > 0;
-    const cx = a.x + W / 2 + (coVC ? COT * 0.42 : 0), y = a.y + (coVC ? H / 2 + 10 : H), mid = a.y + H + (HANG - H) / 2 - 4;
+    const a = xy(p), mot = soVC(p) === 1;
+    const cx = a.x + W / 2 + (mot ? (B / 2) * COT : 0), y = a.y + (mot ? H / 2 + 11 : H), mid = a.y + H + (HANG - H) / 2 - 4;
     const xs = ks.map((k) => xy(k).x + W / 2);
     let s = `M${cx},${y}V${mid}M${Math.min(cx, ...xs)},${mid}H${Math.max(cx, ...xs)}`;
     ks.forEach((k, i) => (s += `M${xs[i]},${mid}V${xy(k).y}`));
     d += s;
   });
-  svg.innerHTML = `<path d="${d}"/>`;
+  let dVC = "";
   // các nút
   data.thanhVien.forEach((p) => {
     if (viTri[p.id] == null) return;
@@ -147,13 +152,23 @@ function veCay() {
     n.onclick = () => moChiTiet(p.id);
     cay.appendChild(n);
     // vợ/chồng đứng cạnh, nối bằng chữ Hỷ
+    const n2 = soVC(p);
     dsVoChong(p).forEach((vc, i) => {
-      const vx = x + COT * (1 + i * 0.85) - (COT - W) + 4;
+      // vị trí: 1 vợ → bên phải; nhiều vợ → vợ cả bên trái, vợ hai bên phải, vợ ba ngoài cùng bên phải
+      const vx = n2 === 1 ? x + B * COT : i === 0 ? x - B * COT : x + i * B * COT;
+      let hx, hyY = y + H / 2 - 11;
+      if (i === 0 && n2 >= 2) hx = (vx + W + x) / 2;
+      else if (i <= 1) hx = (x + W + vx) / 2;
+      else { // vợ ba: vòng cung từ ô chồng vượt qua vợ hai
+        const a0 = x + W / 2, a1 = vx + W / 2, m = (a0 + a1) / 2;
+        dVC += `M${a0},${y}Q${m},${y - 36} ${a1},${y}`;
+        hx = m; hyY = y - 18 - 11;
+      }
       const hy = el("img", "hy-noi");
       hy.src = "assets/hy.png"; hy.alt = "Kết hôn"; hy.title = `${p.ten} kết hôn với ${vc.ten}`;
-      hy.style.left = vx - 16 + "px"; hy.style.top = y + H / 2 - 11 + "px";
+      hy.style.left = hx - 11 + "px"; hy.style.top = hyY + "px";
       const v = el("div", `nut dau ${p.gioiTinh === "nu" ? "nam" : "nu"} ${p.conSong ? "song" : ""}`);
-      v.style.left = vx + 6 + "px"; v.style.top = y + 6 + "px";
+      v.style.left = vx + "px"; v.style.top = y + "px";
       v.appendChild(el("b", "", vc.ten));
       if (vc.ghi) v.appendChild(el("small", "", vc.ghi));
       v.title = vc.ten + (vc.ghi ? " (" + vc.ghi + ")" : "");
@@ -161,6 +176,7 @@ function veCay() {
       cay.append(v, hy);
     });
   });
+  svg.innerHTML = `<path d="${d}"/><path class="vc3" d="${dVC}"/>`;
   cay.style.width = LE_TRAI + (rong + 1) * COT + "px";
   cay.style.height = LE_TREN + (soDoi - doiDau + 1) * HANG + "px";
   cay.style.zoom = tyLe;
