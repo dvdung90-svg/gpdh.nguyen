@@ -1,0 +1,31 @@
+name: Cập nhật thông tin thành viên
+description: Báo thông tin sai, thiếu hoặc cần sửa của một người trong gia phả
+title: "Cập nhật thông tin: "
+labels: ["cap-nhat"]
+body:
+  - type: input
+    id: nguoi
+    attributes:
+      label: Người cần cập nhật
+      description: Tên và mã (tự điền nếu bấm từ trang gia phả)
+    validations:
+      required: true
+  - type: textarea
+    id: noi-dung
+    attributes:
+      label: Nội dung cần sửa / bổ sung
+      placeholder: "Ví dụ: Năm sinh đúng là 1912, không phải 1910. Vợ: Phạm Thị C."
+    validations:
+      required: true
+  - type: input
+    id: nguoi-gui
+    attributes:
+      label: Người gửi và quan hệ
+      placeholder: "Ví dụ: Nguyễn Văn X, cháu nội cụ Dũng"
+    validations:
+      required: true
+  - type: input
+    id: lien-he
+    attributes:
+      label: Liên hệ (không bắt buộc)
+      description: Lưu ý — Issue là công khai, chỉ ghi nếu bạn đồng ý cho mọi người thấy

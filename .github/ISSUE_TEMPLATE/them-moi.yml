@@ -1,0 +1,44 @@
+name: Thêm thành viên mới
+description: Đề nghị bổ sung một người chưa có trong gia phả
+title: "Thêm thành viên: "
+labels: ["them-moi"]
+body:
+  - type: input
+    id: nguoi
+    attributes:
+      label: Là con của
+      description: Tên và mã của cha (tự điền nếu bấm từ trang gia phả)
+    validations:
+      required: true
+  - type: input
+    id: ten
+    attributes:
+      label: Họ và tên người mới
+    validations:
+      required: true
+  - type: dropdown
+    id: gioi-tinh
+    attributes:
+      label: Giới tính
+      options: ["Nam", "Nữ"]
+    validations:
+      required: true
+  - type: input
+    id: nam-sinh
+    attributes:
+      label: Năm sinh / năm mất
+      placeholder: "Ví dụ: 1975 hoặc 1930 – 2001"
+  - type: input
+    id: vo-chong
+    attributes:
+      label: Vợ/Chồng
+  - type: textarea
+    id: ghi-chu
+    attributes:
+      label: Ghi chú thêm
+  - type: input
+    id: nguoi-gui
+    attributes:
+      label: Người gửi và quan hệ
+    validations:
+      required: true
