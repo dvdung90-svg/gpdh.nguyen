@@ -6,7 +6,7 @@
 <title>Gia phả dòng họ Nguyễn</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <header class="hero">
@@ -33,7 +33,7 @@
       <button data-chi="Chi III">Chi III</button>
     </div>
     <select id="locChi" hidden><option value=""></option><option>Chi I</option><option>Chi II</option><option>Chi III</option></select>
-    <div class="kieu-xem"><button data-xem="so-do" class="on">Sơ đồ</button><button data-xem="danh-sach">Danh sách</button></div>
+    <div class="kieu-xem"><button data-xem="quat">Tổng quan</button><button data-xem="so-do" class="on">Sơ đồ</button><button data-xem="danh-sach">Danh sách</button></div>
     <span class="zoom"><button id="thuNho">−</button><span id="tyLe">100%</span><button id="phongTo">+</button>
     <button id="vuaManHinh">Vừa màn hình</button></span>
     <button id="themMoi" class="vang">+ Đề nghị thêm người</button>
@@ -43,6 +43,11 @@
       <i class="cg nam"></i>Đã mất
       <i class="cg dau"></i>Vợ/chồng <img src="assets/hy.png" alt="">Kết hôn
     </span>
+  </div>
+  <div id="quat" class="quat" hidden>
+    <nav class="duong-dan" id="duongDan"></nav>
+    <svg id="quatSvg" viewBox="-200 -200 400 400" role="img" aria-label="Phả đồ hình quạt"></svg>
+    <p class="goi-y">Chạm vào một ô để phóng to nhánh đó · chạm vào giữa để quay lại · chạm vào ô cuối nhánh để xem chi tiết</p>
   </div>
   <div id="danhSach" class="danh-sach" hidden></div>
   <div id="khung" class="khung"><div id="cay" class="cay"></div></div>
@@ -58,6 +63,6 @@
   <p id="capNhat"></p>
   <p>Thấy thông tin sai hoặc thiếu? Bấm vào một người rồi chọn <b>“Gửi yêu cầu cập nhật”</b> — Ban biên soạn sẽ xem xét và sửa.</p>
 </footer>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

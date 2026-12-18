@@ -21,7 +21,7 @@ function init() {
   data.thanhVien.forEach((p) => { byId[p.id] = p; if (p.chaId) (con[p.chaId] ||= []).push(p); });
 
   document.querySelectorAll(".tabs > button").forEach((b) => (b.onclick = () => moTab(b.dataset.tab)));
-  $("#locChi").onchange = () => { const c = $("#locChi").value; $("#tieuDe").textContent = "GIA PHẢ DÒNG HỌ NGUYỄN" + (c ? " " + c.toUpperCase() : ""); vuaChu(); veCay(); veDanhSach(); doiTyLe(tyLe); document.querySelectorAll(".chon-chi button").forEach((b) => b.classList.toggle("on", b.dataset.chi === $("#locChi").value)); };
+  $("#locChi").onchange = () => { const c = $("#locChi").value; $("#tieuDe").textContent = "GIA PHẢ DÒNG HỌ NGUYỄN" + (c ? " " + c.toUpperCase() : ""); vuaChu(); veCay(); veDanhSach(); gocQuat = null; if (!$("#quat").hidden) veQuat(); doiTyLe(tyLe); document.querySelectorAll(".chon-chi button").forEach((b) => b.classList.toggle("on", b.dataset.chi === $("#locChi").value)); };
   document.querySelectorAll(".chon-chi button").forEach((b) => (b.onclick = () => { $("#locChi").value = b.dataset.chi; $("#locChi").onchange(); }));
   $("#phongTo").onclick = () => doiTyLe(tyLe * 1.2);
   $("#thuNho").onclick = () => doiTyLe(tyLe / 1.2);
@@ -33,7 +33,7 @@ function init() {
   ganKeoTha();
   document.querySelectorAll(".kieu-xem button").forEach((b) => (b.onclick = () => chonKieuXem(b.dataset.xem)));
   vuaChu();
-  chonKieuXem(innerWidth < 700 ? "danh-sach" : "so-do");
+  chonKieuXem(innerWidth < 700 ? "quat" : "so-do");
   veDanhSach();
   veCay(); $("#tyLe").textContent = Math.round(tyLe * 100) + "%";
   vePhaHe();
@@ -297,8 +297,98 @@ addEventListener("resize", () => vuaChu());
 function chonKieuXem(k) {
   document.querySelectorAll(".kieu-xem button").forEach((b) => b.classList.toggle("on", b.dataset.xem === k));
   $("#danhSach").hidden = k !== "danh-sach";
-  $("#khung").hidden = k === "danh-sach";
-  document.querySelector(".zoom").hidden = k === "danh-sach";
+  $("#quat").hidden = k !== "quat";
+  $("#khung").hidden = k !== "so-do";
+  document.querySelector(".zoom").hidden = k !== "so-do";
+  if (k === "quat") veQuat();
+}
+
+/* ---------------- TỔNG QUAN: PHẢ ĐỒ HÌNH QUẠT ---------------- */
+const MAU_DOI = { 1: "#f5f5f5", 2: "#dae8fc", 3: "#d5e8d4", 4: "#ffe6cc", 5: "#fff2cc", 6: "#f8cecc", 7: "#e1d5e7", 8: "#7fbfff" };
+let gocQuat = null; // id người đang đặt ở giữa; null = toàn họ
+
+function tenNgan(p) {
+  let t = p.ten.replace(/\s*\(.*?\)/g, "").replace(/\.{2,}/g, "…").trim();
+  if (/^(Hiệu|Tự)\s/.test(t)) return t.replace(/^(Hiệu|Tự)\s+/, "");
+  if (/^Nguyễn\s/.test(t)) return t.split(" ").pop();
+  return t.split(" ").slice(0, 2).join(" ");
+}
+
+function veQuat() {
+  const chi = $("#locChi").value, hien = (p) => !chi || p.chi === chi;
+  if (gocQuat && !hien(byId[gocQuat])) gocQuat = null;
+  const kids = (p) => (con[p.id] || []).filter(hien);
+  const la = {}; const demLa = (p) => (la[p.id] ??= kids(p).length ? kids(p).reduce((t, k) => t + demLa(k), 0) : 1);
+  const svg = $("#quatSvg"), R = 196, NS = "http://www.w3.org/2000/svg";
+  svg.innerHTML = "";
+  const mk = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+  const P = (r, a) => [r * Math.sin(a), -r * Math.cos(a)];
+  const quat = (r0, r1, a0, a1) => {
+    if (a1 - a0 >= Math.PI * 2 - 1e-6) a1 = a0 + Math.PI * 2 - 1e-4;
+    const l = a1 - a0 > Math.PI ? 1 : 0, [x0, y0] = P(r1, a0), [x1, y1] = P(r1, a1), [x2, y2] = P(r0, a1), [x3, y3] = P(r0, a0);
+    return `M${x0},${y0}A${r1},${r1} 0 ${l} 1 ${x1},${y1}L${x2},${y2}A${r0},${r0} 0 ${l} 0 ${x3},${y3}Z`;
+  };
+  // các vòng: danh sách {p, a0, a1, muc}
+  const o = [];
+  let tam, mucMax;
+  if (!gocQuat && !chi) {
+    tam = data.thanhVien.find((p) => p.doi === 1);
+    const d2 = data.thanhVien.filter((p) => p.doi === 2), b = (Math.PI * 2) / d2.length;
+    d2.forEach((p, i) => o.push({ p, a0: i * b, a1: (i + 1) * b, muc: 1 }));
+    const goc = data.thanhVien.filter((p) => p.doi === 3), tong = goc.reduce((t, p) => t + demLa(p), 0);
+    let a = 0; goc.forEach((p) => { const a1 = a + (demLa(p) / tong) * Math.PI * 2; chia(p, a, a1, 2); a = a1; });
+  } else {
+    tam = gocQuat ? byId[gocQuat] : data.thanhVien.find((p) => p.doi === 3 && p.chi === chi);
+    chiaCon(tam, 0, Math.PI * 2, 1);
+  }
+  function chia(p, a0, a1, muc) { o.push({ p, a0, a1, muc }); chiaCon(p, a0, a1, muc + 1); }
+  function chiaCon(p, a0, a1, muc) { const ks = kids(p), t = demLa(p); let a = a0; ks.forEach((k) => { const b = a + ((a1 - a0) * demLa(k)) / t; chia(k, a, b, muc); a = b; }); }
+  mucMax = Math.max(1, ...o.map((x) => x.muc));
+  const r0 = mucMax > 5 ? 34 : 46, w = (R - r0) / mucMax;
+  const g = mk("g", {}); svg.appendChild(g);
+  // tâm
+  const c = mk("circle", { r: r0 - 1, class: "q-tam" });
+  c.onclick = () => { if (!gocQuat) return moChiTiet(tam.id); const cha = byId[gocQuat].chaId; gocQuat = cha && byId[cha].doi >= 3 && hien(byId[cha]) && !(chi && byId[cha].chi !== chi) ? cha : null; veQuat(); };
+  g.appendChild(c);
+  const tt = mk("text", { class: "q-ten-tam", y: gocQuat ? -4 : -2 });
+  tt.textContent = tam.doi === 1 ? "Cụ tổ" : tenNgan(tam); g.appendChild(tt);
+  const t2 = mk("text", { class: "q-phu", y: 10 }); t2.textContent = gocQuat ? "↑ quay lại" : tam.doi === 1 ? "Phúc Kiều" : "Đời " + tam.doi; g.appendChild(t2);
+  for (const x of o) {
+    const ri = r0 + (x.muc - 1) * w, ro = ri + w, p = x.p;
+    const path = mk("path", { d: quat(ri, ro, x.a0, x.a1), fill: MAU_DOI[p.doi] || "#eee", class: "q-o" + (p.conSong ? " song" : "") });
+    const tl = mk("title", {}); tl.textContent = p.ten + (khoangNam(p) ? " (" + khoangNam(p) + ")" : ""); path.appendChild(tl);
+    path.onclick = () => { if (p.doi >= 3 && kids(p).length) { gocQuat = p.id; veQuat(); } else moChiTiet(p.id); };
+    g.appendChild(path);
+    // chữ
+    const am = (x.a0 + x.a1) / 2, rm = (ri + ro) / 2, cung = rm * (x.a1 - x.a0), ten = tenNgan(p);
+    const deg = (am * 180) / Math.PI;
+    let fs = Math.min(11, w * 0.42), t;
+    if (cung > ten.length * fs * 0.6 + 6 && w < cung) {
+      // chữ chạy theo vòng
+      const [tx, ty] = P(rm, am), lat = am > Math.PI / 2 && am < (Math.PI * 3) / 2;
+      t = mk("text", { x: tx, y: ty, transform: `rotate(${lat ? deg + 180 : deg} ${tx} ${ty})` });
+    } else if (cung >= 7) {
+      // chữ chạy theo bán kính
+      fs = Math.min(fs, cung * 0.8, 10);
+      const toiDa = Math.floor(w / (fs * 0.58)); const nd = ten.length > toiDa ? ten.slice(0, Math.max(1, toiDa - 1)) + "…" : ten;
+      const [tx, ty] = P(rm, am), trai = am > Math.PI;
+      t = mk("text", { x: tx, y: ty, transform: `rotate(${trai ? deg + 90 : deg - 90} ${tx} ${ty})` });
+      t.textContent = nd;
+    } else continue;
+    if (!t.textContent) t.textContent = ten;
+    t.setAttribute("class", "q-chu" + (p.doi === 8 ? " trang" : ""));
+    t.setAttribute("font-size", fs.toFixed(1));
+    g.appendChild(t);
+  }
+  // vạch ngăn đời 2 | đời 3 (không có quan hệ)
+  if (!gocQuat && !chi) g.appendChild(mk("circle", { r: r0 + w, class: "q-ngan" }));
+  // đường dẫn
+  const dd = $("#duongDan"); dd.innerHTML = "";
+  const chuoi = []; for (let x = gocQuat && byId[gocQuat]; x && x.doi >= 3; x = byId[x.chaId]) { chuoi.unshift(x); if (chi && x.chi === chi && !hien(byId[x.chaId] || {})) break; }
+  const nut = (txt, f) => { const b = el("button", "", txt); b.onclick = f; dd.appendChild(b); };
+  nut(chi ? chi : "Toàn họ", () => { gocQuat = null; veQuat(); });
+  chuoi.forEach((x) => { dd.append(" › "); nut(tenNgan(x), () => { gocQuat = x.id; veQuat(); }); });
+  if (gocQuat) { const b = el("button", "chi-tiet-nut", "ⓘ " + byId[gocQuat].ten); b.onclick = () => moChiTiet(gocQuat); dd.appendChild(b); }
 }
 
 function dongNguoi(p) {

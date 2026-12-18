@@ -32,7 +32,7 @@ body { margin: 0; font-family: "Noto Serif", Georgia, serif; color: var(--chu);
 
 /* Phả đồ */
 .toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 12px; color: var(--kim-nhat);
-  background: #00000040; font-size: 14px; }
+  background: #5e0907; font-size: 14px; }
 .toolbar button, .toolbar select { font: inherit; padding: 5px 10px; border-radius: 5px; border: 1px solid var(--kim);
   background: var(--giay); color: var(--chu); cursor: pointer; }
 .toolbar button.vang { background: var(--vang); font-weight: 700; }
@@ -203,3 +203,20 @@ footer p { margin: 4px; }
   .cay-ds ul { margin-left: 6px; padding-left: 8px; }
   .dong-ng { font-size: 14px; }
 }
+
+/* Tổng quan hình quạt */
+.quat { max-width: 760px; margin: 0 auto; padding: 8px 8px 16px; }
+.quat svg { display: block; width: 100%; max-height: calc(100dvh - 170px); aspect-ratio: 1; margin: 0 auto; }
+.q-o { stroke: #7d0b09; stroke-width: .6; cursor: pointer; transition: opacity .15s; }
+.q-o:hover { opacity: .8; }
+.q-o:not(.song) { filter: saturate(.55) brightness(.93); }
+.q-tam { fill: #f5d33a; stroke: #7d0b09; stroke-width: 1.5; cursor: pointer; }
+.q-ten-tam { text-anchor: middle; font-weight: 700; font-size: 11px; fill: #7d0b09; pointer-events: none; }
+.q-phu { text-anchor: middle; font-size: 8px; fill: #7d0b09; pointer-events: none; }
+.q-chu { text-anchor: middle; dominant-baseline: central; fill: #2b1a0a; pointer-events: none; font-family: "Noto Serif", serif; }
+.q-chu.trang { fill: #10325c; }
+.q-ngan { fill: none; stroke: var(--vang); stroke-width: 2.5; stroke-dasharray: 4 3; pointer-events: none; }
+.duong-dan { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; color: var(--kim-nhat); font-size: 14px; margin-bottom: 6px; }
+.duong-dan button { font: inherit; background: var(--giay); border: 1px solid var(--kim); border-radius: 14px; padding: 3px 10px; cursor: pointer; color: var(--do-dam); }
+.duong-dan .chi-tiet-nut { margin-left: auto; background: var(--vang); font-weight: 700; }
+.goi-y { text-align: center; color: var(--kim-nhat); font-size: 12.5px; margin: 8px 0 0; }
