@@ -424,15 +424,29 @@ function veQuat() {
     const am = (x.a0 + x.a1) / 2, rm = (ri + ro) / 2, cung = rm * (x.a1 - x.a0), deg = (am * 180) / Math.PI, fs = coChu[x.muc];
     let ten = tenNgan(p);
     const [tx, ty] = P(rm, am);
-    let quay;
-    if (huong[x.muc] === "ngang") { if (cung < ten.length * fs * CW + 4) continue; const lat = am > Math.PI / 2 && am < (Math.PI * 3) / 2; quay = lat ? deg + 180 : deg; }
-    else {
-      if (cung < fs * 0.9 || fs < 5.5) continue; // ô quá hẹp: chạm để phóng to
-      const toiDa = Math.floor((ro - ri - 4) / (fs * CW)); if (ten.length > toiDa) ten = ten.slice(0, Math.max(1, toiDa - 1)) + "…";
+    let quay, dong = [ten], co = fs;
+    const tu = ten.split(" "), tuDai = Math.max(...tu.map((x) => x.length));
+    if (huong[x.muc] === "ngang") {
+      const lat = am > Math.PI / 2 && am < (Math.PI * 3) / 2; quay = lat ? deg + 180 : deg;
+      if (cung < ten.length * fs * CW + 4) {
+        // không đủ một dòng: thử xuống 2 dòng
+        const c2 = Math.min(fs, (cung - 4) / (tuDai * CW), (ro - ri) / 2.3);
+        if (tu.length < 2 || c2 < 5.5) continue;
+        dong = [tu.slice(0, Math.ceil(tu.length / 2)).join(" "), tu.slice(Math.ceil(tu.length / 2)).join(" ")]; co = c2;
+      }
+    } else {
       quay = am > Math.PI ? deg + 90 : deg - 90;
+      const dai = ro - ri - 4;
+      if (ten.length * fs * CW > dai && tu.length >= 2) {
+        // tên dài: xuống 2 dòng (mỗi dòng một phần tên) nếu ô đủ rộng
+        const c2 = Math.min(10, dai / (tuDai * CW), cung / 2.4);
+        if (c2 >= Math.max(5.5, fs * 0.8)) { dong = [tu.slice(0, Math.ceil(tu.length / 2)).join(" "), tu.slice(Math.ceil(tu.length / 2)).join(" ")]; co = c2; }
+      }
+      if (cung < co * 0.9 || co < 5.5) continue; // ô quá hẹp: chạm để phóng to
+      dong = dong.map((d) => { const toiDa = Math.floor(dai / (co * CW)); return d.length > toiDa ? d.slice(0, Math.max(1, toiDa - 1)) + "…" : d; });
     }
-    const t = mk("text", { x: tx, y: ty, transform: `rotate(${quay} ${tx} ${ty})`, class: "q-chu" + (p.doi === 8 ? " trang" : ""), "font-size": fs.toFixed(1) });
-    t.textContent = ten;
+    const t = mk("text", { x: tx, y: ty, transform: `rotate(${quay} ${tx} ${ty})`, class: "q-chu" + (p.doi === 8 ? " trang" : ""), "font-size": co.toFixed(1) });
+    dong.forEach((d, i) => { const sp = mk("tspan", { x: tx, dy: i === 0 ? `${-(dong.length - 1) * 0.55}em` : "1.1em" }); sp.textContent = d; t.appendChild(sp); });
     g.appendChild(t);
   }
   // vạch ngăn đời 2 | đời 3 (không có quan hệ)

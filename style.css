@@ -10,7 +10,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: -34vh; bott
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* Đầu trang: cuộn thư + rồng lấy từ phả đồ */
-.hero { aspect-ratio: 1536 / 300; background: url(assets/nen-rong.jpg) top center / 100% auto;
+.hero { aspect-ratio: 1536 / 330; background: url(assets/nen-rong.jpg) top center / 100% auto;
   border-bottom: 3px solid var(--kim); position: relative; container-type: inline-size; }
 .hero .que { position: absolute; bottom: 4px; left: 0; right: 0; text-align: center; margin: 0;
   color: var(--kim-nhat); font-size: clamp(11px, 1.3vw, 16px); text-shadow: 0 1px 3px #000; }
@@ -133,7 +133,7 @@ footer p { margin: 4px; }
 /* Điện thoại */
 @media (max-width: 700px) {
   body { background-attachment: scroll; }
-  .hero .que { font-size: 9px; bottom: 1px; }
+  .hero .que { font-size: 9.5px; bottom: 2px; }
   .tabs { padding: 6px 8px; gap: 2px; }
   .tabs > button { flex: 1; padding: 8px 4px; font-size: 14px; }
   .search { min-width: 0; order: 9; margin: 4px 0 0; }
@@ -153,7 +153,7 @@ footer p { margin: 4px; }
 }
 
 /* Chữ trên cuốn thư (che chữ có sẵn trong ảnh) */
-.cuon-thu { position: absolute; left: 26.5%; width: 47.5%; top: 24%; height: 44%; margin: 0; display: grid; place-items: center;
+.cuon-thu { position: absolute; left: 26.5%; width: 47.5%; top: 21.8%; height: 40%; margin: 0; display: grid; place-items: center;
   background: linear-gradient(180deg, #f7d77f 0%, #f1c65f 45%, #e5ad45 100%); border-radius: 40% / 18%;
   -webkit-mask: radial-gradient(ellipse 57% 70% at 50% 50%, #000 88%, transparent 100%);
           mask: radial-gradient(ellipse 57% 70% at 50% 50%, #000 88%, transparent 100%); }
