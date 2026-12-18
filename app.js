@@ -445,10 +445,18 @@ function veQuat() {
       if (cung < co * 0.9 || co < 5.5) continue; // ô quá hẹp: chạm để phóng to
       dong = dong.map((d) => { const toiDa = Math.floor(dai / (co * CW)); return d.length > toiDa ? d.slice(0, Math.max(1, toiDa - 1)) + "…" : d; });
     }
-    const t = mk("text", { x: tx, y: ty, transform: `rotate(${quay} ${tx} ${ty})`, class: "q-chu" + (p.doi === 8 ? " trang" : ""), "font-size": co.toFixed(1) });
+    const t = mk("text", { x: tx, y: ty, transform: `rotate(${quay} ${tx} ${ty})`, class: "q-chu" + (p.doi === 8 ? " trang" : ""), "font-size": co.toFixed(1), "data-muc": x.muc });
     dong.forEach((d, i) => { const sp = mk("tspan", { x: tx, dy: i === 0 ? `${-(dong.length - 1) * 0.55}em` : "1.1em" }); sp.textContent = d; t.appendChild(sp); });
     g.appendChild(t);
   }
+  // mỗi vòng một cỡ chữ duy nhất (lấy cỡ nhỏ nhất đọc được của vòng đó)
+  const theoMuc = {};
+  g.querySelectorAll("text.q-chu[data-muc]").forEach((t) => (theoMuc[t.dataset.muc] ||= []).push(t));
+  Object.values(theoMuc).forEach((ds) => {
+    const co = ds.map((t) => +t.getAttribute("font-size")).sort((a, b) => a - b);
+    const chung = Math.max(co[0], co[Math.floor(co.length * 0.1)] * 0.999, 6);
+    ds.forEach((t) => (+t.getAttribute("font-size") < chung - 0.01 ? t.remove() : t.setAttribute("font-size", chung.toFixed(1))));
+  });
   // vạch ngăn đời 2 | đời 3 (không có quan hệ)
   if (!gocQuat && !chi) {
     g.appendChild(mk("circle", { r: banKinh(2), class: "q-ngan" }));
