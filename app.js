@@ -38,6 +38,7 @@ function init() {
   veCay(); $("#tyLe").textContent = Math.round(tyLe * 100) + "%";
   vePhaHe();
   veTuLieu();
+  veNgayGio();
   const h = location.hash.slice(1);
   if (byId[h]) timDen(h);
   else requestAnimationFrame(() => $("#khung").scrollLeft = ($("#cay").offsetWidth * tyLe - $("#khung").clientWidth) / 2);
@@ -445,6 +446,56 @@ function veDanhSach() {
   const ul = el("ul", "cay-ds");
   goc.forEach((p) => { const li = veNhanh(p, hien); if (p.chi) li.prepend(el("div", "nhan-chi", p.chi.toUpperCase())); ul.appendChild(li); });
   (s.lastChild && !chi ? s.lastChild : s).appendChild(ul);
+}
+
+/* ---------------- NGÀY GIỖ (âm lịch) ---------------- */
+const THANG_AM = { "giêng": 1, "chạp": 12 };
+function docNgayGio(t) {
+  const m = (t || "").match(/(\d+)\s*(?:\/|tháng)\s*(\d+|giêng|chạp)/i);
+  if (!m) return null;
+  return { ngay: +m[1], thang: THANG_AM[m[2].toLowerCase()] || +m[2] };
+}
+const tenThangAm = (t) => (t === 1 ? "Giêng" : t === 12 ? "Chạp" : t);
+const THU = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+
+function veNgayGio() {
+  const s = $("#ngay-gio"); s.innerHTML = "";
+  const nay = new Date(); nay.setHours(0, 0, 0, 0);
+  const am = AmLich.duongSangAm(nay.getDate(), nay.getMonth() + 1, nay.getFullYear());
+  s.appendChild(el("h2", "", "NGÀY GIỖ SẮP TỚI"));
+  s.appendChild(el("p", "hom-nay", `Hôm nay: ${THU[nay.getDay()]}, ${nay.toLocaleDateString("vi-VN")} — tức ngày ${am.ngay} tháng ${tenThangAm(am.thang)}${am.nhuan ? " (nhuận)" : ""} năm ${AmLich.tenNam(am.nam)}`));
+  const ds = [];
+  data.thanhVien.forEach((p) => {
+    const g = docNgayGio(p.ngayGio); if (!g) return;
+    let d = AmLich.amSangDuong(g.ngay, g.thang, am.nam);
+    if (!d || d < nay) d = AmLich.amSangDuong(g.ngay, g.thang, am.nam + 1);
+    ds.push({ p, g, d, con: Math.round((d - nay) / 864e5) });
+  });
+  ds.sort((a, b) => a.d - b.d);
+  const ul = el("ul", "ds-gio");
+  ds.forEach(({ p, g, d, con }) => {
+    const li = el("li", con <= 7 ? "gan" : con <= 30 ? "sap" : "");
+    const lich = el("div", "to-lich");
+    lich.append(el("small", "", "Tháng " + tenThangAm(g.thang)), el("b", "", g.ngay), el("small", "", "âm lịch"));
+    const nd = el("div", "nd");
+    const ten = lienKet(p); ten.classList.add("ten-gio"); ten.onclick = () => moChiTiet(p.id);
+    nd.appendChild(ten);
+    const phu = [p.doi === 1 ? "Cụ tổ — Giỗ tổ dòng họ" : "Đời " + SO_DOI[p.doi], p.chi, khoangNam(p)].filter(Boolean).join(" · ");
+    nd.appendChild(el("div", "phu", phu));
+    nd.appendChild(el("div", "duong", `${THU[d.getDay()]}, ${d.toLocaleDateString("vi-VN")} (dương lịch)`));
+    const dem = el("div", "dem", con === 0 ? "Hôm nay" : con === 1 ? "Ngày mai" : "Còn " + con + " ngày");
+    li.append(lich, nd, dem);
+    ul.appendChild(li);
+  });
+  s.appendChild(ul);
+  const thieu = data.thanhVien.filter((p) => !p.conSong && !docNgayGio(p.ngayGio));
+  if (thieu.length) {
+    s.appendChild(el("h3", "", `Chưa có ngày giỗ (${thieu.length} người)`));
+    s.appendChild(el("p", "ghi-gio", "Ai biết ngày giỗ, xin bấm vào tên rồi chọn “Gửi yêu cầu cập nhật” để bổ sung."));
+    const w = el("div", "thieu-gio");
+    thieu.forEach((p) => { const a = lienKet(p); a.onclick = () => moChiTiet(p.id); w.appendChild(a); });
+    s.appendChild(w);
+  }
 }
 
 /* ---------------- TƯ LIỆU ---------------- */
