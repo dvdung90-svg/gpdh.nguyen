@@ -10,7 +10,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: -34vh; bott
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* Đầu trang: cuộn thư + rồng lấy từ phả đồ */
-.hero { aspect-ratio: 1536 / 330; background: url(assets/nen-rong.jpg) top center / 100% auto;
+.hero { aspect-ratio: 1000 / 230; background: radial-gradient(ellipse at 50% 40%, #b3130f 0%, #8a0c0a 55%, #5c0605 100%);
   border-bottom: 3px solid var(--kim); position: relative; container-type: inline-size; }
 .hero .que { position: absolute; bottom: 4px; left: 0; right: 0; text-align: center; margin: 0;
   color: var(--kim-nhat); font-size: clamp(11px, 1.3vw, 16px); text-shadow: 0 1px 3px #000; }
@@ -257,5 +257,8 @@ footer p { margin: 4px; }
 }
 .q-cung-chi { fill: none; stroke: #f5d33a; stroke-width: 2.5; }
 .q-ten-chi { text-anchor: middle; dominant-baseline: central; fill: #f5d33a; font-size: 11px; font-weight: 700; pointer-events: none; }
-.hero:not(.sach) .chu-cuon { opacity: 0; }
 .chu-cuon { transition: opacity .3s; }
+.cuon-thu svg { height: auto; }
+.khau-hieu { text-anchor: middle; fill: #f5d33a; font-family: "Noto Serif", Georgia, serif; font-size: 17px; letter-spacing: .08em; }
+.cuon-thu .truc { pointer-events: auto; cursor: pointer; }
+.chu-cuon { stroke: none; font-size: 40px; }
