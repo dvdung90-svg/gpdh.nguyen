@@ -315,10 +315,10 @@ function vePhaHe() {
 
 // thu nhỏ chữ cho vừa cuốn thư
 function vuaChu() {
-  const k = $(".cuon-thu"), t = $("#tieuDe");
-  let f = k.clientWidth * 0.075;
-  t.style.fontSize = f + "px";
-  while (t.scrollWidth > k.clientWidth * 0.9 && f > 6) t.style.fontSize = (f *= 0.95) + "px";
+  // chữ cong theo cuốn thư: thu nhỏ nếu dài hơn đường cong
+  const t = $("#tieuDe"), txt = t.parentNode, max = 690;
+  let f = 64; txt.style.fontSize = f + "px";
+  while (txt.getComputedTextLength() > max && f > 30) txt.style.fontSize = (f -= 2) + "px";
 }
 addEventListener("resize", () => vuaChu());
 

@@ -153,12 +153,12 @@ footer p { margin: 4px; }
 }
 
 /* Chữ trên cuốn thư (che chữ có sẵn trong ảnh) */
-.cuon-thu { position: absolute; left: 26.5%; width: 47.5%; top: 21.8%; height: 40%; margin: 0; display: grid; place-items: center;
-  background: linear-gradient(180deg, #f7d77f 0%, #f1c65f 45%, #e5ad45 100%); border-radius: 40% / 18%;
-  -webkit-mask: radial-gradient(ellipse 57% 70% at 50% 50%, #000 88%, transparent 100%);
-          mask: radial-gradient(ellipse 57% 70% at 50% 50%, #000 88%, transparent 100%); }
-.cuon-thu span { font-family: "Noto Serif", Georgia, serif; font-weight: 700; color: #8b0f0c; white-space: nowrap; display: inline-block;
-  letter-spacing: .01em; transform: scaleY(1.1); text-shadow: 0 1px 0 #fff3c4, 0 0 2px #fff0b8; }
+.cuon-thu { position: absolute; inset: 0; margin: 0; pointer-events: none; }
+.cuon-thu svg { width: 100%; height: 100%; display: block; }
+.cuon-thu .nen-cuon, .cuon-thu text { pointer-events: auto; cursor: pointer; }
+.chu-cuon { font-family: "Noto Serif", Georgia, serif; font-weight: 700; fill: #8b0f0c; text-anchor: middle; dominant-baseline: middle;
+  font-size: 64px; paint-order: stroke; stroke: #fff0bd; stroke-width: 2px; }
+.cuon-thu:hover .chu-cuon { fill: #b3120f; }
 
 /* Chọn kiểu xem */
 .kieu-xem { display: flex; border: 1px solid var(--kim); border-radius: 8px; overflow: hidden; }
@@ -255,7 +255,5 @@ footer p { margin: 4px; }
   .ds-gio .dem { flex-basis: 100%; text-align: left; margin-left: 74px; }
   .to-lich { width: 58px; }
 }
-.cuon-thu { cursor: pointer; }
-.cuon-thu:hover span { color: #b3120f; }
 .q-cung-chi { fill: none; stroke: #f5d33a; stroke-width: 2.5; }
 .q-ten-chi { text-anchor: middle; dominant-baseline: central; fill: #f5d33a; font-size: 11px; font-weight: 700; pointer-events: none; }
