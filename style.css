@@ -155,7 +155,7 @@ footer p { margin: 4px; }
 /* Chữ trên cuốn thư (che chữ có sẵn trong ảnh) */
 .cuon-thu { position: absolute; inset: 0; margin: 0; pointer-events: none; }
 .cuon-thu svg { width: 100%; height: 100%; display: block; }
-.cuon-thu .nen-cuon, .cuon-thu text { pointer-events: auto; cursor: pointer; }
+.cuon-thu text { pointer-events: auto; cursor: pointer; }
 .chu-cuon { font-family: "Noto Serif", Georgia, serif; font-weight: 700; fill: #8b0f0c; text-anchor: middle; dominant-baseline: middle;
   font-size: 64px; paint-order: stroke; stroke: #fff0bd; stroke-width: 2px; }
 .cuon-thu:hover .chu-cuon { fill: #b3120f; }
@@ -257,3 +257,5 @@ footer p { margin: 4px; }
 }
 .q-cung-chi { fill: none; stroke: #f5d33a; stroke-width: 2.5; }
 .q-ten-chi { text-anchor: middle; dominant-baseline: central; fill: #f5d33a; font-size: 11px; font-weight: 700; pointer-events: none; }
+.hero:not(.sach) .chu-cuon { opacity: 0; }
+.chu-cuon { transition: opacity .3s; }

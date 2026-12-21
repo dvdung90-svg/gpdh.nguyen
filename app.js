@@ -322,6 +322,51 @@ function vuaChu() {
 }
 addEventListener("resize", () => vuaChu());
 
+/* Xoá chữ in sẵn trên cuốn thư trong ảnh nền, giữ nguyên mặt giấy */
+function lamSachCuonThu() {
+  const img = new Image();
+  img.onload = () => {
+    const W = img.width, H = Math.round((W * 330) / 1536), cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d"); ctx.drawImage(img, 0, 0);
+    const s = W / 1536, x0 = Math.round(398 * s), x1 = Math.round(1142 * s), yMin = Math.round(55 * s), yMax = Math.round(212 * s), GAP = Math.round(78 * s);
+    const d = ctx.getImageData(0, 0, W, H), p = d.data, vang = (x, y) => p[(y * W + x) * 4 + 1] > 150;
+    const da = new Uint8Array(W * H);
+    for (let x = x0; x <= x1; x++) {
+      // các đoạn vàng (mặt giấy) trong cột
+      const runs = []; let y = yMin;
+      while (y <= yMax) { if (!vang(x, y)) { y++; continue; } const a0 = y; while (y <= yMax && vang(x, y)) y++; runs.push([a0, y - 1]); }
+      if (!runs.length) continue;
+      // bắt đầu từ đoạn gần lõi chữ nhất rồi nối các khe ngắn (chính là nét chữ)
+      let k = 0, best = 1e9; runs.forEach((r, i) => { const dd = r[1] < 130 * s ? 130 * s - r[1] : r[0] > 150 * s ? r[0] - 150 * s : 0; if (dd < best) { best = dd; k = i; } });
+      let lo = k, hi = k;
+      while (lo > 0 && runs[lo][0] - runs[lo - 1][1] <= GAP) lo--;
+      while (hi < runs.length - 1 && runs[hi + 1][0] - runs[hi][1] <= GAP) hi++;
+      for (let i = lo; i < hi; i++) {
+        const t = Math.max(runs[i][0], runs[i][1] - 3), bt = Math.min(runs[i + 1][1], runs[i + 1][0] + 3), n = bt - t;
+        for (let yy = t + 1; yy < bt; yy++) {
+          const f = (yy - t) / n, ii = (yy * W + x) * 4, it = (t * W + x) * 4, ib = (bt * W + x) * 4;
+          for (let c = 0; c < 3; c++) p[ii + c] = p[it + c] * (1 - f) + p[ib + c] * f;
+          da[yy * W + x] = 1;
+        }
+      }
+    }
+    // làm mềm theo chiều ngang và thêm hạt giấy để vùng vá không bị sọc
+    const q = new Uint8ClampedArray(p), RR = Math.max(2, Math.round(5 * s));
+    for (let y = yMin; y <= yMax; y++) for (let x = x0; x <= x1; x++) if (da[y * W + x]) {
+      const i = (y * W + x) * 4; let r = 0, g = 0, bb = 0, n = 0;
+      for (let dx = -RR; dx <= RR; dx++) { const jx = x + dx; if (jx < x0 || jx > x1) continue; const k2 = (y * W + jx) * 4; r += q[k2]; g += q[k2 + 1]; bb += q[k2 + 2]; n++; }
+      const nz = (Math.random() - 0.5) * 12;
+      p[i] = r / n + nz; p[i + 1] = g / n + nz; p[i + 2] = bb / n + nz * 0.5;
+    }
+    ctx.putImageData(d, 0, 0);
+    $(".hero").style.backgroundImage = "url(" + cv.toDataURL("image/jpeg", 0.92) + ")";
+    $(".hero").classList.add("sach");
+  };
+  img.src = "assets/nen-rong.jpg";
+}
+lamSachCuonThu();
+
 /* ---------------- DANH SÁCH (cho màn hình nhỏ) ---------------- */
 function chonKieuXem(k) {
   document.querySelectorAll(".kieu-xem button").forEach((b) => b.classList.toggle("on", b.dataset.xem === k));
