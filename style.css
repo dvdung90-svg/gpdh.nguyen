@@ -270,3 +270,7 @@ footer p { margin: 4px; }
   background: #6d0907 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2720%27 height=%2710%27%3E%3Cpath d=%27M1,9 V1 H14 V7 H5 V4 H11%27 fill=%27none%27 stroke=%27%23d9a441%27 stroke-width=%271.4%27/%3E%3C/svg%3E") repeat-x; }
 .hero .que { bottom: 13px !important; }
 @media (max-width: 700px) { .hero { aspect-ratio: 1000 / 300; } .hero .que { bottom: 12px !important; } }
+.them-lich { background: #fff8e1; border: 1px solid var(--kim); border-radius: 10px; padding: 12px 14px; margin: 10px 0 16px; }
+.them-lich p { margin: 8px 0 0; font-size: 13.5px; color: #5a3b00; }
+.nut-lich { background: linear-gradient(#f5d33a, #e0a93e); color: #5c0605; border: 1px solid #a8761c; border-radius: 8px; padding: 9px 14px; font-weight: 700; cursor: pointer; font-size: 15px; }
+.nut-lich.nho { display: block; margin: 6px auto 0; padding: 3px 8px; font-size: 15px; }

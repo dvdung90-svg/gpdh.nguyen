@@ -529,6 +529,36 @@ function docNgayGio(t) {
 const tenThangAm = (t) => (t === 1 ? "Giêng" : t === 12 ? "Chạp" : t);
 const THU = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
 
+/* Lịch điện thoại: âm lịch không lặp được trong file lịch, nên tính sẵn ngày dương cho ${SO_NAM_LICH} năm tới */
+const SO_NAM_LICH = 10;
+function taoLichGio(ds) {
+  const pad = (n) => String(n).padStart(2, "0"), ngay = (d) => d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+  const bo = (t) => String(t).replace(/[\\;,]/g, (c) => "\\" + c).replace(/\n/g, "\\n");
+  const gap = (t) => t.match(/.{1,70}/gu).join("\r\n ");
+  const namAm = AmLich.duongSangAm(new Date().getDate(), new Date().getMonth() + 1, new Date().getFullYear()).nam;
+  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Gia pha dong ho Nguyen//Ngay gio//VI", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Ngày giỗ họ Nguyễn", "X-WR-TIMEZONE:Asia/Ho_Chi_Minh"];
+  const dau = ngay(new Date()) + "T000000Z";
+  ds.forEach(({ p, g }) => {
+    for (let n = namAm; n < namAm + SO_NAM_LICH; n++) {
+      const d = AmLich.amSangDuong(g.ngay, g.thang, n); if (!d || d < new Date(new Date().toDateString())) continue;
+      const sau = new Date(d); sau.setDate(sau.getDate() + 1);
+      const tieuDe = (p.doi === 1 ? "Giỗ tổ: " : "Giỗ ") + p.ten;
+      const moTa = `Ngày ${g.ngay} tháng ${tenThangAm(g.thang)} âm lịch năm ${AmLich.tenNam(n)}` + (p.doi ? ` — Đời ${SO_DOI[p.doi]}` : "") + (p.chi ? " · " + p.chi : "");
+      L.push("BEGIN:VEVENT", `UID:gio-${p.id}-${n}@gpdh.nguyen`, "DTSTAMP:" + dau, "DTSTART;VALUE=DATE:" + ngay(d), "DTEND;VALUE=DATE:" + ngay(sau),
+        gap("SUMMARY:" + bo(tieuDe)), gap("DESCRIPTION:" + bo(moTa)), "TRANSP:TRANSPARENT",
+        "BEGIN:VALARM", "ACTION:DISPLAY", gap("DESCRIPTION:Ngày mai " + bo(tieuDe)), "TRIGGER:-PT15H", "END:VALARM",
+        "END:VEVENT");
+    }
+  });
+  L.push("END:VCALENDAR");
+  return L.join("\r\n");
+}
+function taiLich(ds, ten) {
+  const blob = new Blob([taoLichGio(ds)], { type: "text/calendar;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = ten + ".ics";
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
 function veNgayGio() {
   const s = $("#ngay-gio"); s.innerHTML = "";
   const nay = new Date(); nay.setHours(0, 0, 0, 0);
@@ -543,6 +573,11 @@ function veNgayGio() {
     ds.push({ p, g, d, con: Math.round((d - nay) / 864e5) });
   });
   ds.sort((a, b) => a.d - b.d);
+  const hop = el("div", "them-lich");
+  const nut = el("button", "nut-lich", "📅 Thêm tất cả ngày giỗ vào lịch điện thoại");
+  nut.onclick = () => taiLich(ds, "ngay-gio-ho-nguyen");
+  hop.append(nut, el("p", "", `Tải file lịch gồm ${ds.length} ngày giỗ trong ${SO_NAM_LICH} năm tới (đã đổi từ âm lịch sang dương lịch), mỗi ngày có nhắc trước 1 ngày lúc 9 giờ sáng. Mở file vừa tải để thêm vào Lịch trên iPhone, hoặc Google Lịch trên Android.`));
+  s.appendChild(hop);
   const ul = el("ul", "ds-gio");
   ds.forEach(({ p, g, d, con }) => {
     const li = el("li", con <= 7 ? "gan" : con <= 30 ? "sap" : "");
@@ -555,6 +590,8 @@ function veNgayGio() {
     nd.appendChild(el("div", "phu", phu));
     nd.appendChild(el("div", "duong", `${THU[d.getDay()]}, ${d.toLocaleDateString("vi-VN")} (dương lịch)`));
     const dem = el("div", "dem", con === 0 ? "Hôm nay" : con === 1 ? "Ngày mai" : "Còn " + con + " ngày");
+    const mot = el("button", "nut-lich nho", "📅"); mot.title = "Thêm ngày giỗ này vào lịch"; mot.onclick = () => taiLich([{ p, g }], "gio-" + p.id);
+    dem.appendChild(mot);
     li.append(lich, nd, dem);
     ul.appendChild(li);
   });
