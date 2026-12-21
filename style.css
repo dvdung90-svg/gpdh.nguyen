@@ -57,7 +57,8 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: -34vh; bott
   background: var(--xam); color: #222; border: 1px solid #6b6b6b; border-radius: 4px; cursor: pointer;
   display: flex; flex-direction: column; justify-content: center; box-shadow: 0 2px 4px #0005; transition: transform .1s; }
 .nut.song { background: var(--vang); border-color: #8a6d00; }
-.nut.nu { border-radius: 26px; }
+.nut.nu { border-radius: 50%; padding-left: 10px; padding-right: 10px; }
+.nut.nam { border-radius: 2px; }
 .nut b { font-weight: 700; }
 .nut small { color: #5b4a2a; font-size: 10px; }
 .nut .hy { position: absolute; top: -7px; right: -5px; width: 16px; }
@@ -274,3 +275,7 @@ footer p { margin: 4px; }
 .them-lich p { margin: 8px 0 0; font-size: 13.5px; color: #5a3b00; }
 .nut-lich { background: linear-gradient(#f5d33a, #e0a93e); color: #5c0605; border: 1px solid #a8761c; border-radius: 8px; padding: 9px 14px; font-weight: 700; cursor: pointer; font-size: 15px; }
 .nut-lich.nho { display: block; margin: 6px auto 0; padding: 3px 8px; font-size: 15px; }
+/* Quy tắc phả đồ: tròn = nữ, vuông = nam */
+.dong-ng::before { content: ""; width: 11px; height: 11px; border: 1.5px solid #5b4a2a; background: #fff; flex: none; }
+.dong-ng.nu::before { border-radius: 50%; }
+.dong-ng.nam::before { border-radius: 1px; }
