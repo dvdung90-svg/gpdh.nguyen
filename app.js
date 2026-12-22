@@ -337,10 +337,14 @@ function vuaChu() {
   if (laDo) {
     const m = $("#tieuDe").textContent.match(/^(GIA PHẢ)\s+(DÒNG HỌ NGUYỄN)\s*(.*)$/);
     const ds = m ? [m[1], m[2], m[3]].filter(Boolean) : [$("#tieuDe").textContent];
-    const co = ds.length > 2 ? 30 : 35, cach = co * 1.15, giua = ds.length > 2 ? 170 : 174;
+    let co = ds.length > 2 ? 26 : 30; const giua = 172;
     dong.innerHTML = "";
-    ds.forEach((t, i) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "tspan"); s.setAttribute("x", 672); s.setAttribute("y", (giua + (i - (ds.length - 1) / 2) * cach).toFixed(1)); s.textContent = t; dong.appendChild(s); });
-    dong.style.fontSize = co + "px";
+    const ve = () => { dong.innerHTML = ""; const cach = co * 1.2;
+      ds.forEach((t, i) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "tspan"); s.setAttribute("x", 672); s.setAttribute("y", (giua + (i - (ds.length - 1) / 2) * cach).toFixed(1)); s.textContent = t; dong.appendChild(s); });
+      dong.style.fontSize = co + "px"; };
+    ve();
+    // thu nhỏ đến khi dòng dài nhất nằm gọn trong mặt giấy (rộng ~260)
+    while (co > 14 && Math.max(...[...dong.children].map((s) => s.getComputedTextLength())) > 260) { co--; ve(); }
     return;
   }
   // chữ cong theo cuốn thư: thu nhỏ nếu dài hơn đường cong
