@@ -278,3 +278,22 @@ footer p { margin: 4px; }
 .dong-ng::before { content: ""; width: 11px; height: 11px; border: 1.5px solid #5b4a2a; background: #fff; flex: none; }
 .dong-ng.nu::before { border-radius: 50%; }
 .dong-ng.nam::before { border-radius: 1px; }
+
+/* Nút đổi giao diện */
+.doi-giao-dien { position: absolute; top: 6px; right: 8px; z-index: 2; font: 600 12.5px "Noto Serif", Georgia, serif; padding: 4px 10px; border-radius: 14px;
+  border: 1px solid #a8761c; background: rgba(255, 248, 230, .85); color: #6b3f08; cursor: pointer; }
+.doi-giao-dien:hover { background: #fff3c4; }
+/* Giao diện nền đỏ son */
+body.gd-do { background: #6d0907; }
+body.gd-do::before { background-image: url(assets/nen-do.webp); }
+.gd-do .hero { background-image: url(assets/nen-do.webp); aspect-ratio: 1344 / 410; }
+.gd-do .chu-cuon { fill: #8b0f0c; }
+.gd-do .khau-hieu { fill: #f5d33a !important; stroke: #5c0605; }
+.gd-do .hero .que { color: #fbe39a !important; text-shadow: 0 1px 3px #000 !important; }
+.gd-do .cay path { stroke: var(--kim-nhat); }
+.gd-do .cay path.dam { stroke: #fff; }
+.gd-do .cay path.vc3, .gd-do .q-cung-chi { stroke: #f5d33a; }
+.gd-do .q-ten-chi { fill: #f5d33a; }
+.gd-do .goi-y, .gd-do .duong-dan { color: var(--kim-nhat); }
+.gd-do .doi-giao-dien { background: rgba(92, 6, 5, .8); color: #fbe39a; border-color: #d9a441; }
+@media (max-width: 700px) { .gd-do .hero { aspect-ratio: 672 / 400; } .doi-giao-dien { font-size: 11px; padding: 3px 8px; top: 4px; right: 4px; } }

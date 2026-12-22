@@ -314,13 +314,31 @@ function vePhaHe() {
 }
 
 // thu nhỏ chữ cho vừa cuốn thư
+/* Hai giao diện: nền giấy sáng và nền đỏ son */
+const GIAO_DIEN = {
+  sang: { cao: 300, duong: "M488,126 Q672,72 856,126", motto: 272, bam: [440, 55, 465, 135], rong: 300 },
+  do: { cao: 360, duong: "M512,170 Q672,198 832,170", motto: 345, bam: [495, 100, 355, 145], rong: 320 },
+};
+function datGiaoDien(k) {
+  if (!GIAO_DIEN[k]) k = "sang";
+  const g = GIAO_DIEN[k];
+  document.body.classList.toggle("gd-do", k === "do");
+  $("#svgCuon").setAttribute("viewBox", `0 0 1344 ${g.cao}`);
+  $("#duongChu").setAttribute("d", g.duong);
+  $("#khauHieu").setAttribute("y", g.motto);
+  const r = $("#vungBam"); ["x", "y", "width", "height"].forEach((a, i) => r.setAttribute(a, g.bam[i]));
+  try { localStorage.setItem("giaoDien", k); } catch (e) {}
+  vuaChu();
+}
 function vuaChu() {
   // chữ cong theo cuốn thư: thu nhỏ nếu dài hơn đường cong
-  const t = $("#tieuDe"), txt = t.parentNode, max = 300;
-  let f = 38; txt.style.fontSize = f + "px";
+  const t = $("#tieuDe"), txt = t.parentNode, max = (document.body.classList.contains("gd-do") ? GIAO_DIEN.do : GIAO_DIEN.sang).rong;
+  let f = document.body.classList.contains("gd-do") ? 46 : 38; txt.style.fontSize = f + "px";
   while (txt.getComputedTextLength() > max && f > 20) txt.style.fontSize = (f -= 1) + "px";
 }
 addEventListener("resize", () => vuaChu());
+$("#doiGiaoDien").onclick = (e) => { e.stopPropagation(); datGiaoDien(document.body.classList.contains("gd-do") ? "sang" : "do"); };
+datGiaoDien((() => { try { return localStorage.getItem("giaoDien"); } catch (e) { return null; } })() || "sang");
 
 
 
