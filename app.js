@@ -337,7 +337,7 @@ function vuaChu() {
   if (laDo) {
     const m = $("#tieuDe").textContent.match(/^(GIA PHẢ)\s+(DÒNG HỌ NGUYỄN)\s*(.*)$/);
     const ds = m ? [m[1], m[2], m[3]].filter(Boolean) : [$("#tieuDe").textContent];
-    let co = ds.length > 2 ? 26 : 30; const giua = ds.length > 2 ? 168 : 172;
+    let co = ds.length > 2 ? 26 : 30; const giua = ds.length > 2 ? 178 : 176;
     dong.innerHTML = "";
     const ve = () => { dong.innerHTML = ""; const cach = co * 1.2;
       const NS = "http://www.w3.org/2000/svg", defs = $("#svgCuon defs");
