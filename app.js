@@ -316,8 +316,8 @@ function vePhaHe() {
 // thu nhỏ chữ cho vừa cuốn thư
 function vuaChu() {
   // chữ cong theo cuốn thư: thu nhỏ nếu dài hơn đường cong
-  const t = $("#tieuDe"), txt = t.parentNode, max = 560;
-  let f = 40; txt.style.fontSize = f + "px";
+  const t = $("#tieuDe"), txt = t.parentNode, max = 300;
+  let f = 38; txt.style.fontSize = f + "px";
   while (txt.getComputedTextLength() > max && f > 20) txt.style.fontSize = (f -= 1) + "px";
 }
 addEventListener("resize", () => vuaChu());
