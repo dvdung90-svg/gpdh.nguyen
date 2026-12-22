@@ -337,7 +337,7 @@ function vuaChu() {
   if (laDo) {
     const m = $("#tieuDe").textContent.match(/^(GIA PHẢ)\s+(DÒNG HỌ NGUYỄN)\s*(.*)$/);
     const ds = m ? [m[1], m[2], m[3]].filter(Boolean) : [$("#tieuDe").textContent];
-    let co = ds.length > 2 ? 26 : 30; const giua = ds.length > 2 ? 164 : 170;
+    let co = ds.length > 2 ? 26 : 30; const giua = ds.length > 2 ? 168 : 172;
     dong.innerHTML = "";
     const ve = () => { dong.innerHTML = ""; const cach = co * 1.2;
       const NS = "http://www.w3.org/2000/svg", defs = $("#svgCuon defs");
@@ -347,7 +347,7 @@ function vuaChu() {
         const y = giua + (i - (ds.length - 1) / 2) * cach, vong = 22, nua = 175;
         const p = document.createElementNS(NS, "path");
         p.setAttribute("id", "duongDong" + i); p.setAttribute("class", "duong-dong");
-        p.setAttribute("d", `M${672 - nua},${(y - vong / 2).toFixed(1)} Q672,${(y + vong * 1.5).toFixed(1)} ${672 + nua},${(y - vong / 2).toFixed(1)}`);
+        p.setAttribute("d", `M${672 - nua},${(y + vong / 2).toFixed(1)} Q672,${(y - vong * 1.5).toFixed(1)} ${672 + nua},${(y + vong / 2).toFixed(1)}`);
         defs.appendChild(p);
         const s = document.createElementNS(NS, "textPath");
         s.setAttribute("href", "#duongDong" + i); s.setAttribute("startOffset", "50%"); s.textContent = t; dong.appendChild(s);
