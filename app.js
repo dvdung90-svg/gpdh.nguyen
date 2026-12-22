@@ -331,6 +331,18 @@ function datGiaoDien(k) {
   vuaChu();
 }
 function vuaChu() {
+  // giao diện đỏ: cuốn thư rộng, viết thành nhiều dòng căn giữa
+  const dong = $("#tieuDeDong"), cong = $("#tieuDe").parentNode, laDo = document.body.classList.contains("gd-do");
+  dong.style.display = laDo ? "" : "none"; cong.style.display = laDo ? "none" : "";
+  if (laDo) {
+    const m = $("#tieuDe").textContent.match(/^(GIA PHẢ)\s+(DÒNG HỌ NGUYỄN)\s*(.*)$/);
+    const ds = m ? [m[1], m[2], m[3]].filter(Boolean) : [$("#tieuDe").textContent];
+    const co = ds.length > 2 ? 30 : 35, cach = co * 1.15, giua = ds.length > 2 ? 170 : 174;
+    dong.innerHTML = "";
+    ds.forEach((t, i) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "tspan"); s.setAttribute("x", 672); s.setAttribute("y", (giua + (i - (ds.length - 1) / 2) * cach).toFixed(1)); s.textContent = t; dong.appendChild(s); });
+    dong.style.fontSize = co + "px";
+    return;
+  }
   // chữ cong theo cuốn thư: thu nhỏ nếu dài hơn đường cong
   const t = $("#tieuDe"), txt = t.parentNode, max = (document.body.classList.contains("gd-do") ? GIAO_DIEN.do : GIAO_DIEN.sang).rong;
   let f = document.body.classList.contains("gd-do") ? 46 : 38; txt.style.fontSize = f + "px";

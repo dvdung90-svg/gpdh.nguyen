@@ -297,3 +297,4 @@ body.gd-do::before { background-image: url(assets/nen-do.webp); }
 .gd-do .goi-y, .gd-do .duong-dan { color: var(--kim-nhat); }
 .gd-do .doi-giao-dien { background: rgba(92, 6, 5, .8); color: #fbe39a; border-color: #d9a441; }
 @media (max-width: 700px) { .gd-do .hero { aspect-ratio: 672 / 400; } .doi-giao-dien { font-size: 11px; padding: 3px 8px; top: 4px; right: 4px; } }
+.chu-cuon-dong { font-family: "Noto Serif", Georgia, serif; font-weight: 700; fill: #8b0f0c; text-anchor: middle; dominant-baseline: middle; letter-spacing: .03em; pointer-events: auto; cursor: pointer; }
